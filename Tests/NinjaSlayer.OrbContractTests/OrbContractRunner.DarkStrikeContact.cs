@@ -177,7 +177,7 @@ public partial class OrbContractRunner
 #if NINJASLAYER_CHANNEL_PREVIEW
                 CheckArrow(swordsman.GetNode<Node2D>("Character"));
                 pulled.Slot.Status = ArrowStatus.Retrieved;
-                broken.Slot.Status = ArrowStatus.Destroyed;
+                broken.Front.QueueFree();
 #endif
                 GD.Print($"STAB hold target={shift} sword={moved}");
                 if (moved.DistanceTo(shift) > .05f) failures.Add($"Sword drifted by {shift - moved} during impact.");

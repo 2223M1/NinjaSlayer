@@ -46,8 +46,8 @@ public partial class ContractRunner : Node
     private const int ExpectedRequiredPatchTargetCount = 132;
     private const int ExpectedCriticalRequiredPatchTargetCount = 99;
 #else
-    private const int ExpectedRequiredPatchTargetCount = 133;
-    private const int ExpectedCriticalRequiredPatchTargetCount = 100;
+    private const int ExpectedRequiredPatchTargetCount = 135;
+    private const int ExpectedCriticalRequiredPatchTargetCount = 102;
 #endif
     private static readonly List<ModPatcher> CapturedPatchers = [];
     private static Assembly? _productAssembly;
@@ -1170,6 +1170,21 @@ public partial class ContractRunner : Node
     }
 
 
+    private static DamageResult LoseHpForContract(Creature target, decimal amount)
+    {
+#if NINJASLAYER_CHANNEL_PREVIEW
+        HpLossResult hpLoss = target.LoseHpInternal(amount);
+        return new DamageResult(target, ValueProp.Move)
+        {
+            UnblockedDamage = hpLoss.hpLost,
+            WasTargetKilled = hpLoss.killed,
+            OverkillDamage = hpLoss.overkillAmount
+        };
+#else
+        return target.LoseHpInternal(amount, ValueProp.Move);
+#endif
+    }
+
     private static void VerifyFinisherProtectionTransaction()
     {
         var combatState = new CombatState();
@@ -1182,7 +1197,7 @@ public partial class ContractRunner : Node
             failedLedger.TryProtect(failedTarget, committing: false, ref failedAmount, out FinisherProtectionToken? failedToken),
             "Lethal protection did not create a token.");
         Require(failedTarget.CurrentHp == 2 && failedAmount == 1m, "The temporary 1 -> 2 HP bump was not applied.");
-        DamageResult skippedResult = failedTarget.LoseHpInternal(0m, ValueProp.Move);
+        DamageResult skippedResult = LoseHpForContract(failedTarget, 0m);
         Require(
             !failedLedger.Confirm(failedToken!, skippedResult, originalRan: false),
             "A skipped original damage call confirmed its protection token.");
@@ -1200,7 +1215,7 @@ public partial class ContractRunner : Node
                 ref confirmedAmount,
                 out FinisherProtectionToken? confirmedToken),
             "Confirmed lethal protection did not create a token.");
-        DamageResult result = confirmedTarget.LoseHpInternal(confirmedAmount, ValueProp.Move);
+        DamageResult result = LoseHpForContract(confirmedTarget, confirmedAmount);
         Require(
             confirmedLedger.Confirm(confirmedToken!, result, originalRan: true),
             "The real DamageResult did not confirm its protection token.");
@@ -1223,7 +1238,7 @@ public partial class ContractRunner : Node
                 ref postfixFailureAmount,
                 out FinisherProtectionToken? postfixFailureToken),
             "Postfix-failure protection did not create a token.");
-        DamageResult postfixFailureResult = postfixFailureTarget.LoseHpInternal(postfixFailureAmount, ValueProp.Move);
+        DamageResult postfixFailureResult = LoseHpForContract(postfixFailureTarget, postfixFailureAmount);
         Require(
             postfixFailureLedger.Confirm(postfixFailureToken!, postfixFailureResult, originalRan: true),
             "Postfix-failure damage did not confirm its protection token.");
@@ -1284,7 +1299,7 @@ public partial class ContractRunner : Node
                 ref duplicateAmount,
                 out FinisherProtectionToken? duplicateToken),
             "Duplicate-call protection did not create a token.");
-        DamageResult duplicateResult = duplicateTarget.LoseHpInternal(duplicateAmount, ValueProp.Move);
+        DamageResult duplicateResult = LoseHpForContract(duplicateTarget, duplicateAmount);
         Require(
             duplicateLedger.Confirm(duplicateToken!, duplicateResult, originalRan: true),
             "The first confirmation did not consume its active protection token.");
@@ -1316,7 +1331,7 @@ public partial class ContractRunner : Node
                     ref repeatedAmount,
                     out FinisherProtectionToken? repeatedToken),
                 $"Repeated lethal hit {hit + 1} did not create a protection token.");
-            DamageResult repeatedResult = repeatedHitTarget.LoseHpInternal(repeatedAmount, ValueProp.Move);
+            DamageResult repeatedResult = LoseHpForContract(repeatedHitTarget, repeatedAmount);
             Require(
                 repeatedHitLedger.Confirm(repeatedToken!, repeatedResult, originalRan: true),
                 $"Repeated lethal hit {hit + 1} did not confirm its protection token.");
@@ -1934,7 +1949,7 @@ public partial class ContractRunner : Node
             decimal protectedAmount = (decimal)protectArguments[2]!;
             object token = protectArguments[3]
                 ?? throw new InvalidOperationException("Product Finisher ledger returned no protection token.");
-            DamageResult result = target.LoseHpInternal(protectedAmount, ValueProp.Move);
+            DamageResult result = LoseHpForContract(target, protectedAmount);
             MethodInfo confirm = AccessTools.Method(ledger.GetType(), "Confirm")
                 ?? throw new MissingMethodException(ledger.GetType().FullName, "Confirm");
             Require((bool)confirm.Invoke(ledger, [token, result, true])!,

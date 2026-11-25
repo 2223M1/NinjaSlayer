@@ -11,7 +11,11 @@ internal static class FinisherProtectionService
     private static readonly MethodInfo LethalDamage = AccessTools.Method(
         typeof(Creature),
         nameof(Creature.LoseHpInternal),
+#if NINJASLAYER_CHANNEL_PREVIEW
+        [typeof(decimal), typeof(bool)])
+#else
         [typeof(decimal), typeof(ValueProp)])
+#endif
         ?? throw new MissingMethodException(typeof(Creature).FullName, nameof(Creature.LoseHpInternal));
 
     internal static bool CanProtectLethalDamage(out string reason)
@@ -49,7 +53,13 @@ internal static class FinisherProtectionService
                 && patch.PatchMethod.GetParameters().Any(parameter =>
                     parameter.Name == "__result"
                     && parameter.ParameterType.IsByRef
-                    && parameter.ParameterType.GetElementType() == typeof(DamageResult)));
+                    && parameter.ParameterType.GetElementType() ==
+#if NINJASLAYER_CHANNEL_PREVIEW
+                        typeof(HpLossResult)
+#else
+                        typeof(DamageResult)
+#endif
+                    ));
         if (resultReplacement != null)
         {
             reason = $"foreign result-replacement Patch {DescribePatch(resultReplacement)} targets Creature.LoseHpInternal.";
@@ -140,9 +150,18 @@ internal static class FinisherProtectionService
             && method.DeclaringType?.Assembly.GetName().Name == "MinionLib"
             && method.DeclaringType.FullName == "MinionLib.Powers.Patches.MinionGuardianOwnerDamageSuppressPatch"
             && method.IsStatic && method.ReturnType == typeof(bool)
+#if NINJASLAYER_CHANNEL_PREVIEW
+            && (method.GetParameters().Select(parameter => (parameter.Name, parameter.ParameterType)).SequenceEqual(
+                    new (string?, Type)[] { ("__instance", typeof(Creature)), ("amount", typeof(decimal)),
+                        ("__result", typeof(HpLossResult).MakeByRefType()) })
+                || method.GetParameters().Select(parameter => (parameter.Name, parameter.ParameterType)).SequenceEqual(
+                    new (string?, Type)[] { ("__instance", typeof(Creature)), ("amount", typeof(decimal)),
+                        ("dryRun", typeof(bool)), ("__result", typeof(HpLossResult).MakeByRefType()) }));
+#else
             && method.GetParameters().Select(parameter => (parameter.Name, parameter.ParameterType)).SequenceEqual(
                 new (string?, Type)[] { ("__instance", typeof(Creature)), ("amount", typeof(decimal)),
                     ("props", typeof(ValueProp)), ("__result", typeof(DamageResult).MakeByRefType()) });
+#endif
     }
 
     private static string DescribePatch(HarmonyLib.Patch patch) =>

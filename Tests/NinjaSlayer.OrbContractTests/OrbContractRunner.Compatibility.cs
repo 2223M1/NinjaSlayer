@@ -73,6 +73,14 @@ public partial class OrbContractRunner
                 prefix: new HarmonyMethod(typeof(NinjaSlayerFinisherLethalDamagePatch), nameof(NinjaSlayerFinisherLethalDamagePatch.Prefix)),
                 postfix: new HarmonyMethod(typeof(NinjaSlayerFinisherLethalDamagePatch), nameof(NinjaSlayerFinisherLethalDamagePatch.Postfix)),
                 finalizer: new HarmonyMethod(typeof(NinjaSlayerFinisherLethalDamagePatch), nameof(NinjaSlayerFinisherLethalDamagePatch.Finalizer)));
+#if NINJASLAYER_CHANNEL_PREVIEW
+            foreach (var target in NinjaSlayerFinisherApplyDamageResultPatch.GetTargets())
+            {
+                harmony.Patch(
+                    AccessTools.Method(target.TargetType, target.MethodName, target.ParameterTypes),
+                    transpiler: new HarmonyMethod(typeof(NinjaSlayerFinisherApplyDamageResultPatch), nameof(NinjaSlayerFinisherApplyDamageResultPatch.Transpiler)));
+            }
+#endif
 
             foreach (var (stock, damage, expectedHp, expectedDebt, receipt) in new[]
             {
@@ -116,12 +124,21 @@ public partial class OrbContractRunner
                 Require((bool)AccessTools.Method(modifierType, "HasActiveMonsterHex").Invoke(modifier, [nearDeath])!,
                     "Enemy near-death fixture was not active.");
                 combat.Enemy.SetCurrentHpInternal(3);
+#if NINJASLAYER_CHANNEL_PREVIEW
+                HpLossResult survived = combat.Enemy.LoseHpInternal(5);
+                Require(combat.Enemy.CurrentHp == 1 && !survived.killed,
+                    "Enemy near-death survival became confirmed death.");
+                HpLossResult died = combat.Enemy.LoseHpInternal(60);
+                Require(combat.Enemy.CurrentHp == 0 && died.killed,
+                    "Enemy near-death threshold no longer allowed native death.");
+#else
                 DamageResult survived = combat.Enemy.LoseHpInternal(5, ValueProp.Unpowered);
                 Require(combat.Enemy.CurrentHp == 1 && !survived.WasTargetKilled,
                     "Enemy near-death survival became confirmed death.");
                 DamageResult died = combat.Enemy.LoseHpInternal(60, ValueProp.Unpowered);
                 Require(combat.Enemy.CurrentHp == 0 && died.WasTargetKilled,
                     "Enemy near-death threshold no longer allowed native death.");
+#endif
             }
         }
         finally

@@ -1,4 +1,7 @@
 using HarmonyLib;
+using System.Reflection;
+using System.Reflection.Emit;
+using System.Runtime.CompilerServices;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Commands.Builders;
 using MegaCrit.Sts2.Core.Combat;
@@ -54,6 +57,102 @@ public sealed class NinjaSlayerFinisherLethalDamagePatch : IPatchMethod
     public static string Description => "Defer guaranteed lethal damage until the finisher pose completes.";
     public static bool IsCritical => true;
 
+#if NINJASLAYER_CHANNEL_PREVIEW
+    [ThreadStatic]
+    private static DamageResult? _applyingDamageResult;
+
+    private static readonly AccessTools.FieldRef<DamageResult, int> UnblockedDamageRef =
+        AccessTools.FieldRefAccess<DamageResult, int>("<UnblockedDamage>k__BackingField");
+    private static readonly AccessTools.FieldRef<DamageResult, bool> WasTargetKilledRef =
+        AccessTools.FieldRefAccess<DamageResult, bool>("<WasTargetKilled>k__BackingField");
+    private static readonly AccessTools.FieldRef<DamageResult, int> OverkillDamageRef =
+        AccessTools.FieldRefAccess<DamageResult, int>("<OverkillDamage>k__BackingField");
+
+    private static void SyncDamageResult(DamageResult result, HpLossResult hpLoss)
+    {
+        UnblockedDamageRef(result) = hpLoss.hpLost;
+        WasTargetKilledRef(result) = hpLoss.killed;
+        OverkillDamageRef(result) = hpLoss.overkillAmount;
+    }
+
+    internal static HpLossResult ApplyResultHpLoss(Creature receiver, DamageResult result)
+    {
+        DamageResult? previous = _applyingDamageResult;
+        _applyingDamageResult = result;
+        try
+        {
+            HpLossResult hpLoss = receiver.LoseHpInternal(result.UnblockedDamage);
+            if (hpLoss.hpLost != result.UnblockedDamage || hpLoss.killed != result.WasTargetKilled)
+            {
+                SyncDamageResult(result, hpLoss);
+            }
+            return hpLoss;
+        }
+        finally
+        {
+            _applyingDamageResult = previous;
+        }
+    }
+
+    public static ModPatchTarget[] GetTargets() =>
+        [new(typeof(Creature), nameof(Creature.LoseHpInternal), [typeof(decimal), typeof(bool)])];
+
+    [HarmonyPriority(Priority.Last)]
+    public static void Prefix(
+        Creature __instance,
+        ref decimal amount,
+        bool dryRun,
+        bool __runOriginal,
+        out FinisherProtectionToken? __state)
+    {
+        __state = null;
+        if (dryRun || !__runOriginal) return;
+
+        if (_applyingDamageResult is { } currentResult && ReferenceEquals(currentResult.Receiver, __instance))
+        {
+            if (__instance.Player?.Character is INinjaSlayerCharacter && !currentResult.Props.IsPoweredAttack()) return;
+            decimal unclampedAmount = (decimal)currentResult.UnblockedDamage + currentResult.OverkillDamage;
+            FinisherProtectionService.TryProtectLethalDamage(__instance, ref unclampedAmount, out __state);
+            if (__state != null)
+            {
+                amount = unclampedAmount;
+            }
+            return;
+        }
+
+        if (__instance.Player?.Character is INinjaSlayerCharacter) return;
+        FinisherProtectionService.TryProtectLethalDamage(__instance, ref amount, out __state);
+    }
+
+    [HarmonyPriority(Priority.First)]
+    public static void Postfix(
+        Creature __instance,
+        HpLossResult __result,
+        bool dryRun,
+        bool __runOriginal,
+        FinisherProtectionToken? __state)
+    {
+        if (dryRun || __state == null) return;
+
+        DamageResult result;
+        if (_applyingDamageResult is { } currentResult && ReferenceEquals(currentResult.Receiver, __instance))
+        {
+            SyncDamageResult(currentResult, __result);
+            result = currentResult;
+        }
+        else
+        {
+            result = new DamageResult(__instance, ValueProp.Move)
+            {
+                UnblockedDamage = __result.hpLost,
+                WasTargetKilled = __result.killed,
+                OverkillDamage = __result.overkillAmount
+            };
+        }
+
+        FinisherProtectionService.ConfirmProtectedDamageResult(result, __runOriginal, __state);
+    }
+#else
     public static ModPatchTarget[] GetTargets() =>
         [new(typeof(Creature), nameof(Creature.LoseHpInternal), [typeof(decimal), typeof(MegaCrit.Sts2.Core.ValueProps.ValueProp)])];
 
@@ -79,6 +178,7 @@ public sealed class NinjaSlayerFinisherLethalDamagePatch : IPatchMethod
     {
         FinisherProtectionService.ConfirmProtectedDamageResult(__result, __runOriginal, __state);
     }
+#endif
 
     [HarmonyPriority(Priority.Last)]
     public static Exception? Finalizer(Exception? __exception, FinisherProtectionToken? __state)
@@ -87,6 +187,77 @@ public sealed class NinjaSlayerFinisherLethalDamagePatch : IPatchMethod
         return __exception;
     }
 }
+
+#if NINJASLAYER_CHANNEL_PREVIEW
+public sealed class NinjaSlayerFinisherApplyDamageResultPatch : IPatchMethod
+{
+    public static string PatchId => "ninjaslayer_finisher_apply_damage_result";
+    public static string Description => "Bind applied HP losses back to their originating DamageResult for finisher deferral.";
+    public static bool IsCritical => true;
+
+    public static ModPatchTarget[] GetTargets()
+    {
+        MethodInfo apply = AccessTools.DeclaredMethod(
+            typeof(CreatureCmd),
+            "ApplyDamageResults",
+            [typeof(IRunState), typeof(ICombatState), typeof(DamageResults)])
+            ?? throw new MissingMethodException(typeof(CreatureCmd).FullName, "ApplyDamageResults");
+        Type stateMachine = apply.GetCustomAttribute<AsyncStateMachineAttribute>()?.StateMachineType
+            ?? throw new MissingMethodException(typeof(CreatureCmd).FullName, "ApplyDamageResults state machine");
+        return [new(stateMachine, nameof(IAsyncStateMachine.MoveNext), Type.EmptyTypes)];
+    }
+
+    public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> instructions)
+    {
+        List<CodeInstruction> code = instructions.ToList();
+        MethodInfo getUnblocked = AccessTools.PropertyGetter(typeof(DamageResult), nameof(DamageResult.UnblockedDamage))
+            ?? throw new MissingMethodException(typeof(DamageResult).FullName, nameof(DamageResult.UnblockedDamage));
+        MethodInfo intToDecimal = AccessTools.Method(typeof(decimal), "op_Implicit", [typeof(int)])
+            ?? throw new MissingMethodException(typeof(decimal).FullName, "op_Implicit");
+        MethodInfo loseHp = AccessTools.Method(typeof(Creature), nameof(Creature.LoseHpInternal), [typeof(decimal), typeof(bool)])
+            ?? throw new MissingMethodException(typeof(Creature).FullName, nameof(Creature.LoseHpInternal));
+        MethodInfo replacement = AccessTools.Method(
+            typeof(NinjaSlayerFinisherLethalDamagePatch),
+            nameof(NinjaSlayerFinisherLethalDamagePatch.ApplyResultHpLoss))
+            ?? throw new MissingMethodException(typeof(NinjaSlayerFinisherLethalDamagePatch).FullName, nameof(NinjaSlayerFinisherLethalDamagePatch.ApplyResultHpLoss));
+
+        var rewritten = new List<CodeInstruction>(code.Count);
+        int replaced = 0;
+        for (int index = 0; index < code.Count; index++)
+        {
+            if (index + 3 < code.Count
+                && code[index].Calls(getUnblocked)
+                && code[index + 1].Calls(intToDecimal)
+                && code[index + 2].opcode == OpCodes.Ldc_I4_0
+                && code[index + 3].Calls(loseHp))
+            {
+                if (code[index + 1].labels.Count != 0 || code[index + 1].blocks.Count != 0
+                    || code[index + 2].labels.Count != 0 || code[index + 2].blocks.Count != 0
+                    || code[index + 3].labels.Count != 0 || code[index + 3].blocks.Count != 0)
+                {
+                    throw new InvalidOperationException("Unexpected jump target inside ApplyDamageResults LoseHpInternal call sequence.");
+                }
+
+                rewritten.Add(new CodeInstruction(OpCodes.Call, replacement)
+                    .MoveLabelsFrom(code[index])
+                    .MoveBlocksFrom(code[index]));
+                replaced++;
+                index += 3;
+                continue;
+            }
+
+            rewritten.Add(code[index]);
+        }
+
+        if (replaced != 3)
+        {
+            throw new InvalidOperationException($"Expected 3 LoseHpInternal call sites in ApplyDamageResults, matched {replaced}.");
+        }
+
+        return rewritten;
+    }
+}
+#endif
 
 public sealed class NinjaSlayerFinisherDamageNumberPatch : IPatchMethod
 {

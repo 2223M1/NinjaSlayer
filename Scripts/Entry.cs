@@ -165,6 +165,9 @@ public class Entry
             requiredPatcher.RegisterPatch<FinisherShivTimingPatch>();
             requiredPatcher.RegisterPatch<FinisherHeavyBluntSequencePatch>();
             requiredPatcher.RegisterPatch<FinisherNativeProjectilePatch>();
+#if NINJASLAYER_CHANNEL_PREVIEW
+            requiredPatcher.RegisterPatch<NinjaSlayerFinisherApplyDamageResultPatch>();
+#endif
             requiredPatcher.RegisterPatch<NinjaSlayerFinisherLethalDamagePatch>();
             requiredPatcher.RegisterPatch<NinjaSlayerFinisherPrimaryDamagePatch>();
             requiredPatcher.RegisterPatch<NinjaSlayerFinisherAfterCardPlayedPatch>();
