@@ -2,7 +2,7 @@
   "title": "忍者杀手 Ninja Slayer",
   "description": "[h1]Domo. Ninja Slayer desu.[/h1]\r\n\r\n[h2]Something wrong?[/h2]\r\nPress [b]F2[/b] in game to report bugs or send suggestions.\r\nWant to see what cards everyone is picking and where their runs end? [url=https://2223m1.github.io/NinjaSlayer/?lang=eng]Ninja Slayer Intel[/url]\r\n\r\nDiscord Community：https://discord.gg/eHuQqjrAyf\r\nPatreon：https://www.patreon.com/cw/bobbizerri\r\n\r\n[i]Unofficial fan-made Mod.[/i]",
   "visibility": "public",
-  "changeNote": "修复了用户反馈中地狱龙卷连射过慢的问题。\n螺旋回转跳的手里剑触发处决后，角色现在会平滑返回原位。\n回避多段攻击时，每一击都会触发闪避位移，整段攻击仍只消耗 1 层回避。",
+  "changeNote": "支持正式版 0.111.1 和预览版 0.114.0，结束对 0.113.1 的支持；更新 RitsuLib 依赖至 0.6.16。\n移除奈落生命说明开头的“临时生命”字样。",
   "tags": [
     "Characters",
     "English",
