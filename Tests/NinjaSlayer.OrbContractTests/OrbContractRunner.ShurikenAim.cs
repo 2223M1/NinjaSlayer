@@ -51,8 +51,13 @@ public partial class OrbContractRunner
             await PowerCmd.Apply<VulnerablePower>(Choice, combat.Enemy, 2, owner, null);
             decimal baseDamage = (snapshot >= 0 ? snapshot : 8) + (upgraded ? 4 : 0);
             decimal expected = baseDamage * 1.5m * 1.5m;
+#if NINJASLAYER_CHANNEL_PREVIEW
+            decimal expectedPreview = (int)expected;
+#else
+            decimal expectedPreview = expected;
+#endif
             strong.UpdateDynamicVarPreview(CardPreviewMode.Normal, combat.Enemy, strong.DynamicVars);
-            Require(strong.DynamicVars.Damage.PreviewValue == expected,
+            Require(strong.DynamicVars.Damage.PreviewValue == expectedPreview,
                 "Strong Shuriken must multiply Aim and Vulnerable independently, including Focus, snapshots and upgrades.");
             await CardCmd.AutoPlay(Choice, strong, combat.Enemy);
             Require(combat.Enemy.CurrentHp == 1000 - (int)expected

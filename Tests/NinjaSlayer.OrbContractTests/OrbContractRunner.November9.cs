@@ -27,11 +27,16 @@ public partial class OrbContractRunner
             await PowerCmd.Apply<VulnerablePower>(Choice, combat.Enemy, 1, owner, null);
             card.UpdateDynamicVarPreview(CardPreviewMode.Normal, combat.Enemy, card.DynamicVars);
             decimal preview = ((upgraded ? 9 : 6) + 10) * .75m * 1.5m;
+#if NINJASLAYER_CHANNEL_PREVIEW
+            decimal expectedPreview = (int)preview;
+#else
+            decimal expectedPreview = preview;
+#endif
             var strike = AddCard<StrikeIronclad>(combat, upgraded: upgraded);
             strike.UpdateDynamicVarPreview(CardPreviewMode.Normal, combat.Enemy, strike.DynamicVars);
-            Require(card.DynamicVars.Damage.PreviewValue == preview
+            Require(card.DynamicVars.Damage.PreviewValue == expectedPreview
                 && card.DynamicVars.Damage.PreviewValue == strike.DynamicVars.Damage.PreviewValue,
-                "Focused Blows must match native Strike's unrounded preview with Strength, Vigor, Weak and Vulnerable.");
+                "Focused Blows must match native Strike's preview with Strength, Vigor, Weak and Vulnerable.");
             int expected = (int)preview;
             await CardCmd.AutoPlay(Choice, card, combat.Enemy);
             Require(combat.Enemy.CurrentHp == 1000 - expected && !owner.HasPower<VigorPower>()

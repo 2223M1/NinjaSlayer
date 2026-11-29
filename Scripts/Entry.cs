@@ -152,6 +152,7 @@ public class Entry
             requiredPatcher.RegisterPatch<OrobasSeaGlassCharacterPatch>();
             requiredPatcher.RegisterPatch<NinjaSlayerFakeMerchantScalePatch>();
             requiredPatcher.RegisterPatch<ScryConfirmLayoutPatch>();
+            requiredPatcher.RegisterPatch<ScryGridHighlightPatch>();
             requiredPatcher.RegisterPatch<CardPlayResolutionBeforePatch>();
             requiredPatcher.RegisterPatch<CardPlayResolutionAfterPatch>();
             requiredPatcher.RegisterPatch<CardResolutionCleanupPatch>();
@@ -164,6 +165,9 @@ public class Entry
             requiredPatcher.RegisterPatch<FinisherShivTimingPatch>();
             requiredPatcher.RegisterPatch<FinisherHeavyBluntSequencePatch>();
             requiredPatcher.RegisterPatch<FinisherNativeProjectilePatch>();
+#if NINJASLAYER_CHANNEL_PREVIEW
+            requiredPatcher.RegisterPatch<NinjaSlayerFinisherApplyDamageResultPatch>();
+#endif
             requiredPatcher.RegisterPatch<NinjaSlayerFinisherLethalDamagePatch>();
             requiredPatcher.RegisterPatch<NinjaSlayerFinisherPrimaryDamagePatch>();
             requiredPatcher.RegisterPatch<NinjaSlayerFinisherAfterCardPlayedPatch>();

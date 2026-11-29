@@ -42,6 +42,9 @@ public partial class OrbContractRunner
         }
         using (var combat = new OrbCombat())
         {
+#if NINJASLAYER_CHANNEL_PREVIEW
+            combat.CreateRun("naraku-preview");
+#endif
             Creature owner = combat.Player.Creature;
             owner.SetCurrentHpInternal(40);
             await PowerCmd.Apply<NarakuLifePower>(Choice, owner, 120, owner, null);
@@ -52,9 +55,25 @@ public partial class OrbContractRunner
             await Hook.AfterSideTurnEnd(combat.State, CombatSide.Player, [owner]);
             Require(owner.CurrentHp == 43 && owner.MaxHp == maxHp && owner.GetPowerAmount<NarakuLifePower>() == 140,
                 "Temporary HP must stack above max HP, survive turn end, and remain separate from healing and real HP.");
+#if NINJASLAYER_CHANNEL_PREVIEW
+            var previewResults = CreatureCmd.GetDamageResultsPreview(
+                combat.State.RunState,
+                combat.State,
+                owner,
+                25,
+                ValueProp.Move,
+                combat.Enemy,
+                combat.State.CreateCard<StrikeNinjaSlayer>(combat.Player));
+            Require(previewResults.Count > 0 && owner.GetPowerAmount<NarakuLifePower>() == 140,
+                "Read-only damage preview must not spend Naraku temporary HP.");
+            var direct = owner.LoseHpInternal(1);
+            Require(direct.hpLost == 1 && owner.GetPowerAmount<NarakuLifePower>() == 140,
+                "Direct HP assignment used by forced death must bypass temporary HP.");
+#else
             var direct = owner.LoseHpInternal(1, ValueProp.Unblockable | ValueProp.Unpowered);
             Require(direct.UnblockedDamage == 1 && owner.GetPowerAmount<NarakuLifePower>() == 140,
                 "Direct HP assignment used by forced death must bypass temporary HP.");
+#endif
             combat.Player.AfterCombatEnd();
             Require(!owner.HasPower<NarakuLifePower>(), "Native combat cleanup must clear temporary HP.");
         }

@@ -231,6 +231,17 @@ internal static class CombatRegressionProbe
         double position = (double)AccessTools.Property(type, "PlaybackPosition").GetValue(__instance)!;
         if (position >= 1d) Record?.Invoke("film-release-window", position.ToString("F4"));
     }
+#if NINJASLAYER_CHANNEL_PREVIEW
+    public static void Damage(Creature __instance, decimal amount, bool dryRun, HpLossResult __result)
+    {
+        if (!dryRun && __instance.Side == CombatSide.Enemy && amount > 0)
+        {
+            bool commit = System.Environment.StackTrace.Contains("KillWithoutCheckingWinCondition", StringComparison.Ordinal);
+            if (!commit) Targets.Add(__instance);
+            Record?.Invoke(commit ? "death-commit" : "damage", $"{__instance.Monster?.Id}: amount={amount}, hp={__instance.CurrentHp}, loss={__result.hpLost}; {System.Environment.StackTrace}");
+        }
+    }
+#else
     public static void Damage(Creature __instance, decimal amount, DamageResult __result)
     {
         if (__instance.Side == CombatSide.Enemy && amount > 0)
@@ -240,4 +251,5 @@ internal static class CombatRegressionProbe
             Record?.Invoke(commit ? "death-commit" : "damage", $"{__instance.Monster?.Id}: amount={amount}, hp={__instance.CurrentHp}, loss={__result.UnblockedDamage}; {System.Environment.StackTrace}");
         }
     }
+#endif
 }

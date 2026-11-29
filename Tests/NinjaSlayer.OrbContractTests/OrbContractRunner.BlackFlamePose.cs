@@ -41,6 +41,9 @@ public partial class OrbContractRunner
     {
         var hooks = RitsuLibFramework.CreatePatcher("NinjaSlayer.Contracts.FlamePose", "Damage");
         hooks.RegisterPatch<NinjaSlayerFinisherPrimaryDamagePatch>();
+#if NINJASLAYER_CHANNEL_PREVIEW
+        hooks.RegisterPatch<NinjaSlayerFinisherApplyDamageResultPatch>();
+#endif
         hooks.RegisterPatch<NinjaSlayerFinisherLethalDamagePatch>();
         Require(hooks.PatchAll(), "Could not install the finisher damage hooks.");
         var observe = new Harmony("NinjaSlayer.Contracts.FlamePose.Stage");

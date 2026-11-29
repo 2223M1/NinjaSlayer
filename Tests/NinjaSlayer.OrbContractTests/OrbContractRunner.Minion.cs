@@ -44,12 +44,21 @@ public partial class OrbContractRunner
                 Require(predict.Invoke(null, [attack, new[] { owner }, 10m, 1]) == null,
                     "Reverse prediction ignored Naraku HP before any guardian intervention.");
                 suppressed.SetValue(scope, blocked ? owner : null);
+#if NINJASLAYER_CHANNEL_PREVIEW
+                HpLossResult result = owner.LoseHpInternal(5);
+                suppressed.SetValue(scope, null);
+                Require(owner.CurrentHp == (blocked ? 10 : 5), "Guardian suppression changed direct real HP loss.");
+                Require(owner.GetPowerAmount<NarakuLifePower>() == 3,
+                    "Direct HP assignment must bypass temporary HP regardless of guardian suppression.");
+                Require(!result.killed, "Guardian suppression became a confirmed death.");
+#else
                 DamageResult result = owner.LoseHpInternal(5, ValueProp.Move);
                 suppressed.SetValue(scope, null);
                 Require(owner.CurrentHp == (blocked ? 10 : 5), "Guardian suppression changed direct real HP loss.");
                 Require(owner.GetPowerAmount<NarakuLifePower>() == 3,
                     "Direct HP assignment must bypass temporary HP regardless of guardian suppression.");
                 Require(!result.WasTargetKilled, "Guardian suppression became a confirmed death.");
+#endif
             }
             // Install the real overflow implementation, including its original damage callback.
             harmony.CreateClassProcessor(overflow).Patch();

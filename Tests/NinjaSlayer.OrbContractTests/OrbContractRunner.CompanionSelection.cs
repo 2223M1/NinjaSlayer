@@ -7,7 +7,9 @@ using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Models.Cards;
 using MegaCrit.Sts2.Core.Models.Monsters;
 using MegaCrit.Sts2.Core.Models.Potions;
+using MegaCrit.Sts2.Core.Nodes;
 using MegaCrit.Sts2.Core.Nodes.Combat;
+using MegaCrit.Sts2.Core.Nodes.CommonUi;
 using MegaCrit.Sts2.Core.Nodes.Rooms;
 using MegaCrit.Sts2.Core.Rooms;
 using NinjaSlayer.Code.Patches;
@@ -28,6 +30,13 @@ public partial class OrbContractRunner
         var osty = await PlayerCmd.AddPet<Osty>(local);
         osty.SetCurrentHpInternal(0);
         var patch = new Harmony("NinjaSlayer.Contract.RemoteSelection");
+        var game = new NGame();
+        var input = new NInputManager();
+        var controller = new NControllerManager();
+        AccessTools.Property(typeof(NGame), nameof(NGame.InputManager)).SetValue(game, input);
+        AccessTools.Property(typeof(NInputManager), nameof(NInputManager.ControllerManager)).SetValue(input, controller);
+        object? oldGame = NGame.Instance;
+        AccessTools.Property(typeof(NGame), nameof(NGame.Instance)).SetValue(null, game);
         var room = new FreeInputContractRoom(); _hurtRoom = room;
         AccessTools.Property(typeof(NCombatRoom), "Mode").SetValue(room, CombatRoomMode.ActiveCombat);
         var scene = new Control(); room.AddChild(scene);
@@ -122,7 +131,8 @@ public partial class OrbContractRunner
         finally
         {
             FriendlyCompanionCardDeselectedPatch.Postfix(); AimActors.Clear(); _hurtRoom = null;
-            room.Free(); hand.Free(); display.Free(); patch.UnpatchAll(patch.Id);
+            AccessTools.Property(typeof(NGame), nameof(NGame.Instance)).SetValue(null, oldGame);
+            room.Free(); hand.Free(); display.Free(); controller.Free(); input.Free(); game.Free(); patch.UnpatchAll(patch.Id);
         }
     }
 
