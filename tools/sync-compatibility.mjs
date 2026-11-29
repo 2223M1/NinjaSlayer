@@ -226,7 +226,7 @@ function renderEnglishCompatibility(value) {
   return `<!-- compatibility:start -->
 - Game stable \`${value.channels.stable.gameApiVersion}\` and beta \`${value.channels.preview.gameApiVersion}\`.
 - Requires RitsuLib \`${value.ritsuLibVersion}\` or later.
-- Text is available in Simplified Chinese, English and Japanese, following the game's language setting.
+- Localized in all 16 supported game languages, following the game's language setting.
 - Tested on Windows. Real-device testing on macOS, Linux and Steam Deck is not yet complete.
 <!-- compatibility:end -->`;
 }
@@ -235,7 +235,7 @@ function renderJapaneseCompatibility(value) {
   return `<!-- compatibility:start -->
 - ゲーム正式版 \`${value.channels.stable.gameApiVersion}\`、ベータ版 \`${value.channels.preview.gameApiVersion}\`に対応。
 - RitsuLib \`${value.ritsuLibVersion}\`以降が必要です。
-- 簡体字中国語、英語、日本語のテキストを収録。ゲームの言語設定に従います。
+- ゲーム対応の16言語すべてにローカライズ済み。ゲームの言語設定に従います。
 - Windowsでテスト済みです。macOS、Linux、Steam Deckの実機確認は完了していません。
 <!-- compatibility:end -->`;
 }

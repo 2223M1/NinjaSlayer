@@ -5558,6 +5558,81 @@
           "Kaçınma etkinken karakter, çok vuruşlu bir saldırının her vuruşunda ayrı bir kaçınma hareketi yapıyor. Saldırının tamamı yine yalnızca 1 Kaçınma yükü tüketiyor."
         ]
       }
+    },
+    {
+      "version": "1.2.13",
+      "entryId": "1795593923",
+      "sourceRevision": "7952e6891f1b9ce074f44d2483f646acc2fca0c6",
+      "sourceText": "支持正式版 0.111.1 和预览版 0.114.0，结束对 0.113.1 的支持；更新 RitsuLib 依赖至 0.6.16。\n移除奈落生命说明开头的“临时生命”字样。",
+      "evidence": [
+        "Docs/validation/workshop-1.2.13-submission.json"
+      ],
+      "notes": {
+        "zhs": [
+          "支持正式版 0.111.1 和预览版 0.114.0，结束对 0.113.1 的支持；更新 RitsuLib 依赖至 0.6.16。",
+          "移除奈落生命说明开头的“临时生命”字样。"
+        ],
+        "eng": [
+          "Supports stable 0.111.1 and preview 0.114.0; support for 0.113.1 has ended. Updated the RitsuLib dependency to 0.6.16.",
+          "Removed “Temporary HP.” from the beginning of Naraku Life’s description."
+        ],
+        "jpn": [
+          "正式版 0.111.1 とプレビュー版 0.114.0 に対応し、0.113.1 のサポートを終了しました。RitsuLib の依存バージョンを 0.6.16 に更新しました。",
+          "ナラク生命の説明文の冒頭から「一時HP。」を削除しました。"
+        ],
+        "kor": [
+          "정식 버전 0.111.1과 미리보기 버전 0.114.0을 지원하며, 0.113.1 지원을 종료합니다. RitsuLib 의존 버전을 0.6.16으로 업데이트했습니다.",
+          "나라쿠 생명 설명 앞부분의 ‘임시 체력.’ 문구를 제거했습니다."
+        ],
+        "zht": [
+          "支援正式版 0.111.1 與預覽版 0.114.0，停止支援 0.113.1；將 RitsuLib 依賴更新至 0.6.16。",
+          "移除奈落生命說明開頭的「臨時生命」字樣。"
+        ],
+        "deu": [
+          "Unterstützt die stabile Version 0.111.1 und die Vorschau 0.114.0. Die Unterstützung für 0.113.1 endet; die RitsuLib-Abhängigkeit wurde auf 0.6.16 aktualisiert.",
+          "Der einleitende Zusatz „Temporäre TP.“ wurde aus der Beschreibung von Naraku-Leben entfernt."
+        ],
+        "fra": [
+          "Prise en charge de la version stable 0.111.1 et de la version de test 0.114.0. Fin de la prise en charge de la 0.113.1 ; la dépendance RitsuLib passe à la version 0.6.16.",
+          "La mention initiale « PV temporaires. » a été retirée de la description de Vie de Naraku."
+        ],
+        "ita": [
+          "Compatibile con la versione stabile 0.111.1 e l’anteprima 0.114.0. Termina il supporto alla 0.113.1; la dipendenza RitsuLib è stata aggiornata alla versione 0.6.16.",
+          "Rimossa la dicitura iniziale «PV temporanei.» dalla descrizione di Vita di Naraku."
+        ],
+        "spa": [
+          "Compatible con la versión estable 0.111.1 y la de prueba 0.114.0. Finaliza la compatibilidad con 0.113.1 y se actualiza la dependencia de RitsuLib a la versión 0.6.16.",
+          "Se ha eliminado el texto inicial «PV temporales.» de la descripción de Vida de Naraku."
+        ],
+        "esp": [
+          "Compatible con la versión estable 0.111.1 y la de prueba 0.114.0. Finaliza la compatibilidad con 0.113.1 y se actualiza la dependencia de RitsuLib a 0.6.16.",
+          "Se eliminó el texto inicial «PV temporales.» de la descripción de vida de Naraku."
+        ],
+        "ptb": [
+          "Compatível com a versão estável 0.111.1 e a prévia 0.114.0. O suporte à versão 0.113.1 foi encerrado; a dependência do RitsuLib foi atualizada para 0.6.16.",
+          "Removido o trecho inicial “PV temporários.” da descrição de Vida de Naraku."
+        ],
+        "pol": [
+          "Obsługiwane wersje gry: stabilna 0.111.1 i testowa 0.114.0. Zakończono obsługę 0.113.1; zaktualizowano wymaganą wersję RitsuLib do 0.6.16.",
+          "Usunięto początkowy dopisek „Tymczasowe PŻ.” z opisu mocy Życie Naraku."
+        ],
+        "rus": [
+          "Поддерживаются стабильная версия 0.111.1 и тестовая 0.114.0. Поддержка 0.113.1 прекращена; требуемая версия RitsuLib обновлена до 0.6.16.",
+          "Из начала описания эффекта «Жизнь Нараку» убрана пометка «Временные ОЗ.»."
+        ],
+        "ind": [
+          "Mendukung versi stabil 0.111.1 dan pratinjau 0.114.0. Dukungan untuk 0.113.1 berakhir; dependensi RitsuLib diperbarui ke 0.6.16.",
+          "Menghapus keterangan pembuka “HP sementara.” dari deskripsi Nyawa Naraku."
+        ],
+        "tha": [
+          "รองรับเวอร์ชันเสถียร 0.111.1 และเวอร์ชันทดสอบ 0.114.0 ยุติการรองรับ 0.113.1 และอัปเดต RitsuLib ที่ต้องใช้เป็น 0.6.16",
+          "ตัดข้อความ “พลังชีวิตชั่วคราว” ที่ต้นคำอธิบายของ พลังชีวิตนาราคุ ออก"
+        ],
+        "tur": [
+          "Kararlı 0.111.1 ve önizleme 0.114.0 sürümleri destekleniyor. 0.113.1 desteği sona erdi; RitsuLib bağımlılığı 0.6.16 sürümüne güncellendi.",
+          "Naraku Canı açıklamasının başındaki “Geçici CP.” ifadesi kaldırıldı."
+        ]
+      }
     }
   ]
 }

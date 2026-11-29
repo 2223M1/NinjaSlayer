@@ -1,0 +1,50 @@
+{
+  "version": "1.2.13",
+  "sourceRevision": "7952e6891f1b9ce074f44d2483f646acc2fca0c6",
+  "entryId": "1795593923",
+  "itemId": "3776911445",
+  "uploadedManifest": "227889962848705663",
+  "verifiedAtUtc": "2026-11-29T15:09:44.095640+00:00",
+  "websiteCatalogSha256": "a7eda48dfb8d1bd8eaf9e1daf52eaba4aaa364fc4ea016380969f8ea49eb7457",
+  "checksums": [
+    "a905d5041a7f07fdd16c8d4d937b44ed58e71a913452ccff22892a51410ed579",
+    "a7d5bb5528753fd8c219d195b98feb15217e83d68bf87e382acc85df8f2f245d",
+    "d15a90786cdb160592b5d1244d4ab7d403f99f05af4425a7641585e090b40103",
+    "f060f2c8555cd26b440731934c392469cc07c71b252a42174ee7debac32894dd",
+    "ba9c2240208f6db9bacf04a1b979af7b48ee41a2c099958d01187d9b31277b31",
+    "eb7462ebd32e475c0d2e4469811066306d9e12874ed94663d9a3656da18c7385",
+    "34553894f0480515cfac512a02eb515cf15d1cb5272716771df3ba1f01cb82d5",
+    "729ea7f87de6e597f128aa25a42c4834d144bde5ca7314bd8c4c1b64f462c283",
+    "b6b217678101b2c7971b4949e84a30cfa5e43dc49f8146cdf3a0938b42ba4186",
+    "d0b6116984bb5ed0e5167440db364b55954ee0a8507a977da73c30aabf51d7c4",
+    "0930454c7e4f73c5f30a5882d66e973f8ad419ab0e9936347bc1b707488ddda9"
+  ],
+  "files": {
+    "Box2D.NET.dll": "a905d5041a7f07fdd16c8d4d937b44ed58e71a913452ccff22892a51410ed579",
+    "lib/0.111.1/compat-target.txt": "a7d5bb5528753fd8c219d195b98feb15217e83d68bf87e382acc85df8f2f245d",
+    "lib/0.111.1/NinjaSlayer.dll": "d15a90786cdb160592b5d1244d4ab7d403f99f05af4425a7641585e090b40103",
+    "lib/0.114.0/compat-target.txt": "f060f2c8555cd26b440731934c392469cc07c71b252a42174ee7debac32894dd",
+    "lib/0.114.0/NinjaSlayer.dll": "ba9c2240208f6db9bacf04a1b979af7b48ee41a2c099958d01187d9b31277b31",
+    "LICENSE.Box2D.NET.txt": "eb7462ebd32e475c0d2e4469811066306d9e12874ed94663d9a3656da18c7385",
+    "ninjaslayer-variants.manifest": "34553894f0480515cfac512a02eb515cf15d1cb5272716771df3ba1f01cb82d5",
+    "NinjaSlayer.dll": "729ea7f87de6e597f128aa25a42c4834d144bde5ca7314bd8c4c1b64f462c283",
+    "NinjaSlayer.json": "b6b217678101b2c7971b4949e84a30cfa5e43dc49f8146cdf3a0938b42ba4186",
+    "NinjaSlayer.pck": "d0b6116984bb5ed0e5167440db364b55954ee0a8507a977da73c30aabf51d7c4",
+    "SHA256SUMS": "0930454c7e4f73c5f30a5882d66e973f8ad419ab0e9936347bc1b707488ddda9"
+  },
+  "gameplayChecks": {
+    "stable": 182,
+    "preview": 187
+  },
+  "lastDownloadVersion": "1.2.13",
+  "workshop": {
+    "itemId": "3776911445",
+    "remoteChangeNoteVerified": true,
+    "remotePackageVerified": true,
+    "sixteenLanguageWebEditVerified": false,
+    "changeNote": "支持正式版 0.111.1 和预览版 0.114.0，结束对 0.113.1 的支持；更新 RitsuLib 依赖至 0.6.16。\n移除奈落生命说明开头的“临时生命”字样。",
+    "unchangedLocalizedItemMetadata": true
+  },
+  "discord": "Drafts saved to Docs/validation/discord-1.2.13-drafts.md",
+  "statusAtSubmission": "Steam Workshop 1.2.13 approved and subscriber re-download matches frozen 11-file bundle byte-for-byte; 16-language web changelog edit on entry 1795593923 pending Steam web login."
+}
