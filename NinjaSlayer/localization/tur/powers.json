@@ -53,7 +53,7 @@
   "NINJA_SLAYER_POWER_DEVOUR_FLAME_POWER.title": "Alev Yut",
   "NINJA_SLAYER_POWER_DEVOUR_FLAME_POWER.description": "Bir kartı [gold]Tükettiğinde[/gold] {Amount} [gold]Naraku Canı[/gold] elde et.",
   "NINJA_SLAYER_POWER_HELL_TORNADO_POWER.title": "Cehennem Kasırgası",
-  "NINJA_SLAYER_POWER_HELL_TORNADO_POWER.description": "Sonraki turunun başında TÜM [gold]Shuriken[/gold] yüklerini fırlat ve TÜM yükleri kaybet.",
+  "NINJA_SLAYER_POWER_HELL_TORNADO_POWER.description": "Sonraki turunun başında TÜM [gold]Shuriken[/gold] yüklerini [gold]Tetikle[/gold].",
   "NINJA_SLAYER_POWER_SIP_POWER.title": "Yudum",
   "NINJA_SLAYER_POWER_SIP_POWER.description": "Sonraki {Amount} {Amount:plural:tur|tur} başında [gold]Chado Nefesi[/gold] 1.",
   "NINJA_SLAYER_POWER_SIP_POWER.smartDescription": "Sonraki {Amount} {Amount:plural:tur|tur} başında [gold]Chado Nefesi[/gold] 1.",
@@ -95,5 +95,6 @@
   "NINJA_SLAYER_POWER_STRETCH_POWER.smartDescription": "Bir karttan sonraki [gold]Blok[/gold] elde edişinde fazladan [blue]{Amount}[/blue] [gold]Blok[/gold] elde et.",
   "NINJA_SLAYER_POWER_SHURIKEN_AIM_POWER.title": "Shuriken Hedefi",
   "NINJA_SLAYER_POWER_SHURIKEN_AIM_POWER.description": "[gold]Shuriken[/gold] hasarını [blue]%50[/blue] daha fazla alır ve [gold]Shuriken[/gold] tarafından öncelikli hedef alınır.",
-  "NINJA_SLAYER_POWER_SHURIKEN_AIM_POWER.smartDescription": "[gold]Shuriken[/gold] hasarını [blue]%50[/blue] daha fazla alır ve [gold]Shuriken[/gold] tarafından öncelikli hedef alınır.\n[blue]{Amount}[/blue] tur sürer."
+  "NINJA_SLAYER_POWER_SHURIKEN_AIM_POWER.smartDescription": "[gold]Shuriken[/gold] hasarını [blue]%50[/blue] daha fazla alır ve [gold]Shuriken[/gold] tarafından öncelikli hedef alınır.\n[blue]{Amount}[/blue] tur sürer.",
+  "NINJA_SLAYER_POWER_HELL_TORNADO_POWER.smartDescription": "Sonraki turunun başında TÜM [gold]Shuriken[/gold] yüklerini {Amount} kez [gold]Tetikle[/gold]."
 }

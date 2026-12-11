@@ -1,7 +1,6 @@
 using MegaCrit.Sts2.Core.Entities.Relics;
-using NinjaSlayer.Content;
-using STS2RitsuLib.Interop.AutoRegistration;
-using STS2RitsuLib.Scaffolding.Content;
+using MegaCrit.Sts2.Core.Localization.DynamicVars;
+using NinjaSlayer.Code.Patches;
 
 namespace NinjaSlayer.Relics;
 
@@ -9,4 +8,6 @@ public sealed class NSTVPressPassRelic : NinjaSlayerRelicTemplate
 {
     public override RelicRarity Rarity => RelicRarity.Ancient;
 
+    protected override IEnumerable<DynamicVar> CanonicalVars =>
+        [new CardsVar(ReporterPassEventOptionPatch.CardsToUpgrade)];
 }

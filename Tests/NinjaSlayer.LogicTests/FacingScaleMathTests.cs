@@ -31,4 +31,28 @@ public sealed class FacingScaleMathTests
     {
         Assert.Equal(expected, FacingScaleMath.IsFacingLeft(input, fallback));
     }
+
+    [Theory]
+    [InlineData(true, false, false, true, -1f)]   // Dark Ninja / Forest Sawatari default spawn facing left
+    [InlineData(true, true, false, false, 1f)]    // Left-authored sprite flipped right via FlipH
+    [InlineData(true, false, true, false, 1f)]    // Left-authored sprite mirrored right via negative scale
+    [InlineData(true, true, true, true, -1f)]     // Double flip restores left facing
+    [InlineData(false, false, false, false, 1f)]  // Right-authored body facing right
+    [InlineData(false, true, false, false, 1f)]   // Right-authored body ignores FlipH
+    [InlineData(false, false, true, true, -1f)]   // Right-authored body mirrored left via negative scale
+    [InlineData(false, true, true, true, -1f)]
+    public void BowFacingSignMatchesAuthoredDirectionAndMirroring(
+        bool authoredLeft,
+        bool flipH,
+        bool mirroredTransform,
+        bool expectedFacingLeft,
+        float expectedSign)
+    {
+        Assert.Equal(
+            expectedFacingLeft,
+            FacingScaleMath.IsBodyFacingLeft(authoredLeft, flipH, mirroredTransform));
+        Assert.Equal(
+            expectedSign,
+            FacingScaleMath.BowFacingSign(authoredLeft, flipH, mirroredTransform));
+    }
 }

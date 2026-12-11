@@ -6,7 +6,6 @@ using MegaCrit.Sts2.Core.Entities.Potions;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
-using MegaCrit.Sts2.Core.Models.Powers;
 using MegaCrit.Sts2.Core.Nodes.Rooms;
 using NinjaSlayer.Content;
 using NinjaSlayer.Powers;
@@ -27,19 +26,15 @@ public sealed class ZbrAmpoulePotion : ModPotionTemplate
         OutlinePath: $"res://NinjaSlayer/images/potions/{GetType().Name}_outline.png"
     );
 
-    protected override IEnumerable<DynamicVar> CanonicalVars => [
-        new NarakuLifeVar(12)
-    ];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<KaratePower>("Karate", 8)];
 
-    protected override IEnumerable<IHoverTip> AdditionalHoverTips => [
-        HoverTipFactory.FromPower<NarakuLifePower>()
-    ];
+    protected override IEnumerable<IHoverTip> AdditionalHoverTips => [HoverTipFactory.FromPower<KaratePower>()];
 
     protected override async Task OnUse(PlayerChoiceContext choiceContext, Creature? target)
     {
         AssertValidForTargetedPotion(target);
-        NCombatRoom.Instance?.PlaySplashVfx(target, new Color("D32020FF"));
-        await PowerCmd.Apply<NarakuLifePower>(
-            choiceContext, target!, DynamicVars.NarakuLife().BaseValue, Owner.Creature, null);
+        NCombatRoom.Instance?.PlaySplashVfx(target, new Color("E03A2EFF"));
+        await PowerCmd.Apply<KaratePower>(
+            choiceContext, target!, DynamicVars["Karate"].BaseValue, Owner.Creature, null);
     }
 }

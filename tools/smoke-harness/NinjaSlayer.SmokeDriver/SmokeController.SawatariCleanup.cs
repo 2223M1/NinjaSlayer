@@ -214,9 +214,8 @@ internal sealed partial class SmokeController
                     "Duel did not show native manual relic rewards", ct);
                 var rewardScreen = (NRewardsScreen)NOverlayStack.Instance!.Peek()!;
                 var rewards = UiHelper.FindAll<NRewardButton>(rewardScreen).ToArray();
-                Require(rewards.Length == 2 && rewards.All(button => button.Reward is RelicReward)
-                    && rewards.Count(button => button.Reward is RelicReward { Relic: BioBambooSplintRelic }) == 1,
-                    "Duel must offer Bamboo and one random relic.");
+                Require(rewards.Length == 1 && rewards[0].Reward is RelicReward { Relic: BioBambooSplintRelic },
+                    "Duel must offer only Bio-Ingot.");
                 await WaitFrames(60);
                 SaveScreenshot(Path.Combine(directory, label + "-reward.png"));
                 if (scenario.Act == 1) await UiHelper.Click(rewards.Single(button => button.Reward is RelicReward { Relic: BioBambooSplintRelic }));

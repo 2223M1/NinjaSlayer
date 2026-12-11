@@ -1,5 +1,11 @@
 {
-  "NINJA_SLAYER_POTION_ZBR_AMPOULE_POTION.title": "ZBR Ampoule",
-  "NINJA_SLAYER_POTION_ZBR_AMPOULE_POTION.description": "Gain {NarakuLife:diff()} [gold]Naraku Life[/gold].",
-  "NINJA_SLAYER_POTION_ZBR_AMPOULE_POTION.flavor": "A dangerous emergency injection."
+  "NINJA_SLAYER_POTION_ORGANIC_MATCHA_POTION.title": "Organic Matcha",
+  "NINJA_SLAYER_POTION_ORGANIC_MATCHA_POTION.description": "[gold]Chado Breathing[/gold] [blue]{Breath}[/blue].",
+  "NINJA_SLAYER_POTION_ORGANIC_MATCHA_POTION.flavor": "Bitter, vivid green tea that clears the haze from a ninja's neurons.",
+  "NINJA_SLAYER_POTION_ZBR_AMPOULE_POTION.title": "ZBR Syringe",
+  "NINJA_SLAYER_POTION_ZBR_AMPOULE_POTION.description": "Gain [blue]{Karate}[/blue] [gold]Karate[/gold].",
+  "NINJA_SLAYER_POTION_ZBR_AMPOULE_POTION.flavor": "Pain and fear evaporate at once, leaving only raw destructive drive.",
+  "NINJA_SLAYER_POTION_NINPOU_SMOKE_BOMB_POTION.title": "Ninpou Smoke Bomb",
+  "NINJA_SLAYER_POTION_NINPOU_SMOKE_BOMB_POTION.description": "Gain [blue]{Evasion}[/blue] [gold]Evasion[/gold].",
+  "NINJA_SLAYER_POTION_NINPOU_SMOKE_BOMB_POTION.flavor": "As white smoke bursts, the red-and-black silhouette slips out of the blind spot."
 }

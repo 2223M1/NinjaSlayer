@@ -1,5 +1,11 @@
 {
-  "NINJA_SLAYER_POTION_ZBR_AMPOULE_POTION.title": "Fiala ZBR",
-  "NINJA_SLAYER_POTION_ZBR_AMPOULE_POTION.description": "Ottieni {NarakuLife:diff()} di [gold]Vita di Naraku[/gold].",
-  "NINJA_SLAYER_POTION_ZBR_AMPOULE_POTION.flavor": "Una pericolosa iniezione d’emergenza."
+  "NINJA_SLAYER_POTION_ORGANIC_MATCHA_POTION.title": "Matcha biologico",
+  "NINJA_SLAYER_POTION_ORGANIC_MATCHA_POTION.description": "[gold]Respirazione Chado[/gold] [blue]{Breath}[/blue].",
+  "NINJA_SLAYER_POTION_ORGANIC_MATCHA_POTION.flavor": "Un tè amaro e limpido che dirada la nebbia dai neuroni.",
+  "NINJA_SLAYER_POTION_ZBR_AMPOULE_POTION.title": "Siringa ZBR",
+  "NINJA_SLAYER_POTION_ZBR_AMPOULE_POTION.description": "Ottieni [blue]{Karate}[/blue] di [gold]Karate[/gold].",
+  "NINJA_SLAYER_POTION_ZBR_AMPOULE_POTION.flavor": "Dolore e paura svaniscono all'istante, lasciando solo pura furia distruttiva.",
+  "NINJA_SLAYER_POTION_NINPOU_SMOKE_BOMB_POTION.title": "Bomba fumogena Ninpou",
+  "NINJA_SLAYER_POTION_NINPOU_SMOKE_BOMB_POTION.description": "Ottieni [blue]{Evasion}[/blue] di [gold]Schivata[/gold].",
+  "NINJA_SLAYER_POTION_NINPOU_SMOKE_BOMB_POTION.flavor": "Nello scoppio di fumo bianco, l'ombra rossonera sfugge dall'angolo cieco."
 }

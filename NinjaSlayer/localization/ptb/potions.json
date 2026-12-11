@@ -1,5 +1,11 @@
 {
-  "NINJA_SLAYER_POTION_ZBR_AMPOULE_POTION.title": "Ampola de ZBR",
-  "NINJA_SLAYER_POTION_ZBR_AMPOULE_POTION.description": "Receba {NarakuLife:diff()} de [gold]Vida de Naraku[/gold].",
-  "NINJA_SLAYER_POTION_ZBR_AMPOULE_POTION.flavor": "Uma injeção de emergência perigosa."
+  "NINJA_SLAYER_POTION_ORGANIC_MATCHA_POTION.title": "Matcha Orgânico",
+  "NINJA_SLAYER_POTION_ORGANIC_MATCHA_POTION.description": "[gold]Respiração Chado[/gold] [blue]{Breath}[/blue].",
+  "NINJA_SLAYER_POTION_ORGANIC_MATCHA_POTION.flavor": "Um chá amargo e vívido que dissipa a névoa dos neurônios.",
+  "NINJA_SLAYER_POTION_ZBR_AMPOULE_POTION.title": "Seringa ZBR",
+  "NINJA_SLAYER_POTION_ZBR_AMPOULE_POTION.description": "Receba [blue]{Karate}[/blue] de [gold]Karatê[/gold].",
+  "NINJA_SLAYER_POTION_ZBR_AMPOULE_POTION.flavor": "Dor e medo evaporam na hora, restando apenas puro impulso destrutivo.",
+  "NINJA_SLAYER_POTION_NINPOU_SMOKE_BOMB_POTION.title": "Bomba de Fumaça Ninpou",
+  "NINJA_SLAYER_POTION_NINPOU_SMOKE_BOMB_POTION.description": "Receba [blue]{Evasion}[/blue] de [gold]Evasão[/gold].",
+  "NINJA_SLAYER_POTION_NINPOU_SMOKE_BOMB_POTION.flavor": "No estalo da fumaça branca, o vulto rubro-negro escapa do ponto cego."
 }

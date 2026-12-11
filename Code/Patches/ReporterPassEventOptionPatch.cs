@@ -17,7 +17,7 @@ namespace NinjaSlayer.Code.Patches;
 
 public sealed class ReporterPassEventOptionPatch : IPatchMethod
 {
-    private const int CardsToUpgrade = 3;
+    internal const int CardsToUpgrade = 2;
     private const string RecordOptionKey = "NINJA_SLAYER_REPORTER_PASS_RECORD";
     private const string RelicLocPrefix = "NINJA_SLAYER_RELIC_NSTV_PRESS_PASS_RELIC";
     private static readonly MethodInfo SetEventFinished =

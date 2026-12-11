@@ -1,5 +1,11 @@
 {
-  "NINJA_SLAYER_POTION_ZBR_AMPOULE_POTION.title": "ZBR Ampulü",
-  "NINJA_SLAYER_POTION_ZBR_AMPOULE_POTION.description": "{NarakuLife:diff()} [gold]Naraku Canı[/gold] elde et.",
-  "NINJA_SLAYER_POTION_ZBR_AMPOULE_POTION.flavor": "Tehlikeli bir acil durum enjeksiyonu."
+  "NINJA_SLAYER_POTION_ORGANIC_MATCHA_POTION.title": "Organik Matcha",
+  "NINJA_SLAYER_POTION_ORGANIC_MATCHA_POTION.description": "[gold]Chado Nefesi[/gold] [blue]{Breath}[/blue].",
+  "NINJA_SLAYER_POTION_ORGANIC_MATCHA_POTION.flavor": "Nöronlardaki sisi anında dağıtan acı ve berrak yeşil çay.",
+  "NINJA_SLAYER_POTION_ZBR_AMPOULE_POTION.title": "ZBR Şırıngası",
+  "NINJA_SLAYER_POTION_ZBR_AMPOULE_POTION.description": "[blue]{Karate}[/blue] [gold]Karate[/gold] elde et.",
+  "NINJA_SLAYER_POTION_ZBR_AMPOULE_POTION.flavor": "Acı ve korku bir anda buharlaşır; geriye yalnızca saf yıkım dürtüsü kalır.",
+  "NINJA_SLAYER_POTION_NINPOU_SMOKE_BOMB_POTION.title": "Ninpou Sis Bombası",
+  "NINJA_SLAYER_POTION_NINPOU_SMOKE_BOMB_POTION.description": "[blue]{Evasion}[/blue] [gold]Kaçınma[/gold] elde et.",
+  "NINJA_SLAYER_POTION_NINPOU_SMOKE_BOMB_POTION.flavor": "Beyaz duman patladığı anda kızıl-siyah gölge kör noktadan sıyrılır."
 }

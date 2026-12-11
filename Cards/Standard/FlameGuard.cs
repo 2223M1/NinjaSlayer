@@ -12,26 +12,24 @@ namespace NinjaSlayer.Cards.Standard;
 
 public sealed class FlameGuard : NinjaSlayerCommonCard
 {
-    public override bool GainsBlock => true;
     protected override IEnumerable<DynamicVar> CanonicalVars =>
-        [new BlockVar(10, ValueProp.Move), new NarakuLifeVar(4)];
+        [new NarakuLifeVar(11)];
     protected override IEnumerable<IHoverTip> AdditionalHoverTips =>
-        [HoverTipFactory.FromCard<BlackFlame>()];
+        [HoverTipFactory.FromPower<NarakuLifePower>(), .. HoverTipFactory.FromCardWithCardHoverTips<BlackFlame>()];
 
     public FlameGuard()
         : base(nameof(FlameGuard), 2, CardType.Skill, TargetType.Self) { }
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
-        await CreatureCmd.GainBlock(Owner.Creature, DynamicVars.Block, cardPlay);
+        await CreatureCmd.TriggerAnim(Owner.Creature, "Cast", Owner.Character.CastAnimDelay);
         await PowerCmd.Apply<NarakuLifePower>(choiceContext, Owner.Creature,
             DynamicVars.NarakuLife().BaseValue, Owner.Creature, this);
-        await NinjaSlayerCardCmd.AddGeneratedCard<BlackFlame>(Owner, PileType.Draw);
+        await NinjaSlayerCardCmd.AddGeneratedCard<BlackFlame>(Owner, PileType.Discard);
     }
 
     protected override void OnUpgrade()
     {
-        DynamicVars.Block.UpgradeValueBy(2);
-        DynamicVars.NarakuLife().UpgradeValueBy(1);
+        DynamicVars.NarakuLife().UpgradeValueBy(3);
     }
 }

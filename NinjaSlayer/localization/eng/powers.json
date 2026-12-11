@@ -16,7 +16,7 @@
   "NINJA_SLAYER_POWER_RETAIN_CHADO_POWER.description": "[gold]Retain[/gold] your [gold]Chado[/gold] this turn.",
   "NINJA_SLAYER_POWER_RETAIN_CHADO_POWER.smartDescription": "[gold]Retain[/gold] your [gold]Chado[/gold] {Amount:plural:this turn|for the next [blue]{}[/blue] turns}.",
   "NINJA_SLAYER_POWER_MOTION_AND_STILLNESS_POWER.title": "Motion and Stillness",
-  "NINJA_SLAYER_POWER_MOTION_AND_STILLNESS_POWER.description": "Whenever you play a Skill other than Rekindle this turn, [gold]Chado Breathing[/gold] {Amount}.",
+  "NINJA_SLAYER_POWER_MOTION_AND_STILLNESS_POWER.description": "Whenever you play a Skill this turn, [gold]Chado Breathing[/gold] {Amount}.",
   "NINJA_SLAYER_POWER_COMPOSURE_POWER.title": "Composure",
   "NINJA_SLAYER_POWER_COMPOSURE_POWER.description": "Whenever you discard a card, gain {Amount} [gold]Stretch[/gold].",
   "NINJA_SLAYER_POWER_TRAINING_POWER.title": "Training",
@@ -53,7 +53,7 @@
   "NINJA_SLAYER_POWER_DEVOUR_FLAME_POWER.title": "Devour Flame",
   "NINJA_SLAYER_POWER_DEVOUR_FLAME_POWER.description": "Whenever you Exhaust a card, gain {Amount} [gold]Naraku Life[/gold].",
   "NINJA_SLAYER_POWER_HELL_TORNADO_POWER.title": "Hell Tornado",
-  "NINJA_SLAYER_POWER_HELL_TORNADO_POWER.description": "At the start of your next turn, fire ALL your [gold]Shuriken[/gold] and lose ALL stacks.",
+  "NINJA_SLAYER_POWER_HELL_TORNADO_POWER.description": "At the start of your next turn, [gold]Evoke[/gold] ALL [gold]Shuriken[/gold].",
   "NINJA_SLAYER_POWER_SIP_POWER.title": "Sip",
   "NINJA_SLAYER_POWER_SIP_POWER.description": "At the start of your next {Amount} {Amount:plural:turn|turns}, [gold]Chado Breathing[/gold] 1.",
   "NINJA_SLAYER_POWER_SIP_POWER.smartDescription": "At the start of your next {Amount} {Amount:plural:turn|turns}, [gold]Chado Breathing[/gold] 1.",
@@ -95,5 +95,6 @@
   "NINJA_SLAYER_POWER_STRETCH_POWER.smartDescription": "The next time you gain [gold]Block[/gold] from a card, gain an additional [blue]{Amount}[/blue] [gold]Block[/gold].",
   "NINJA_SLAYER_POWER_SHURIKEN_AIM_POWER.title": "Shuriken Target",
   "NINJA_SLAYER_POWER_SHURIKEN_AIM_POWER.description": "Takes [blue]50%[/blue] more damage from [gold]Shuriken[/gold] and is prioritized by [gold]Shuriken[/gold].",
-  "NINJA_SLAYER_POWER_SHURIKEN_AIM_POWER.smartDescription": "Takes [blue]50%[/blue] more damage from [gold]Shuriken[/gold] and is prioritized by [gold]Shuriken[/gold].\nLasts [blue]{Amount}[/blue] turns."
+  "NINJA_SLAYER_POWER_SHURIKEN_AIM_POWER.smartDescription": "Takes [blue]50%[/blue] more damage from [gold]Shuriken[/gold] and is prioritized by [gold]Shuriken[/gold].\nLasts [blue]{Amount}[/blue] turns.",
+  "NINJA_SLAYER_POWER_HELL_TORNADO_POWER.smartDescription": "At the start of your next turn, [gold]Evoke[/gold] ALL [gold]Shuriken[/gold] {Amount} {Amount:plural:time|times}."
 }

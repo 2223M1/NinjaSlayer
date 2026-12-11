@@ -43,11 +43,11 @@ namespace NinjaSlayer.RitsuLibContractTests;
 public partial class ContractRunner : Node
 {
 #if NINJASLAYER_CHANNEL_STABLE
-    private const int ExpectedRequiredPatchTargetCount = 132;
-    private const int ExpectedCriticalRequiredPatchTargetCount = 99;
+    private const int ExpectedRequiredPatchTargetCount = 133;
+    private const int ExpectedCriticalRequiredPatchTargetCount = 100;
 #else
-    private const int ExpectedRequiredPatchTargetCount = 135;
-    private const int ExpectedCriticalRequiredPatchTargetCount = 102;
+    private const int ExpectedRequiredPatchTargetCount = 136;
+    private const int ExpectedCriticalRequiredPatchTargetCount = 103;
 #endif
     private static readonly List<ModPatcher> CapturedPatchers = [];
     private static Assembly? _productAssembly;

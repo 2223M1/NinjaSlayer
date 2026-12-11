@@ -18,16 +18,13 @@ namespace NinjaSlayer.Cards.Standard;
 
 public sealed class CatapultThrow : NinjaSlayerCommonCard
 {
-    private bool MeetsBonusCondition => PileType.Hand.GetPile(Owner).Cards.OfType<Chado>().Any();
-    protected override bool ShouldGlowGoldInternal => CombatState != null && MeetsBonusCondition;
-
     protected override IEnumerable<DynamicVar> CanonicalVars =>
-        [new DamageVar(9, ValueProp.Move), new CardsVar(2)];
+        [new DamageVar(13, ValueProp.Move), new CardsVar(1)];
     protected override IEnumerable<IHoverTip> AdditionalHoverTips =>
-        [HoverTipFactory.FromCard<Chado>()];
+        [.. HoverTipFactory.FromCardWithCardHoverTips<Chado>()];
 
     public CatapultThrow()
-        : base(nameof(CatapultThrow), 1, CardType.Attack, TargetType.AnyEnemy) { }
+        : base(nameof(CatapultThrow), 2, CardType.Attack, TargetType.AnyEnemy) { }
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
@@ -37,15 +34,22 @@ public sealed class CatapultThrow : NinjaSlayerCommonCard
             .WithAttackerAnim("Attack", Owner.Character.AttackAnimDelay)
             .Targeting(cardPlay.Target!)
             .ExecuteWithFinisher(choiceContext, this, cardPlay);
-        if (MeetsBonusCondition)
+        await CardPileCmd.Draw(choiceContext, DynamicVars.Cards.IntValue, Owner);
+    }
+
+    public override Task AfterCardExhausted(PlayerChoiceContext choiceContext, CardModel card, bool causedByEthereal)
+    {
+        if (card.Owner == Owner && card is Chado)
         {
-            await CardPileCmd.Draw(choiceContext, DynamicVars.Cards.IntValue, Owner);
+            EnergyCost.AddUntilPlayed(-1);
         }
+
+        return Task.CompletedTask;
     }
 
     protected override void OnUpgrade()
     {
-        DynamicVars.Damage.UpgradeValueBy(2);
+        DynamicVars.Damage.UpgradeValueBy(1);
         DynamicVars.Cards.UpgradeValueBy(1);
     }
 }

@@ -84,9 +84,9 @@ public partial class OrbContractRunner
         using (var combat = new OrbCombat())
         {
             await PowerCmd.Apply<ArtifactPower>(Choice, combat.Enemy, 1, combat.Enemy, null);
-            await CardCmd.AutoPlay(Choice, AddCard<BreakthroughBlow>(combat), combat.Enemy);
-            Require(combat.Enemy.CurrentHp == 994 && !combat.Enemy.HasPower<ShurikenAimPower>()
-                && !combat.Enemy.HasPower<ArtifactPower>(), "Artifact must block Aim without preventing the initial attack.");
+            await PowerCmd.Apply<ShurikenAimPower>(Choice, combat.Enemy, 3, combat.Player.Creature, null);
+            Require(!combat.Enemy.HasPower<ShurikenAimPower>()
+                && !combat.Enemy.HasPower<ArtifactPower>(), "Artifact must block ShurikenAimPower.");
         }
         GD.Print("PASS Marked: stock/Strong Shuriken +50%, multiplicative Vulnerable/Focus/snapshots/upgrades and preview, priority/multiple/dead targets, duration and Artifact.");
     }

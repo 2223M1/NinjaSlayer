@@ -53,7 +53,7 @@
   "NINJA_SLAYER_POWER_DEVOUR_FLAME_POWER.title": "噬火",
   "NINJA_SLAYER_POWER_DEVOUR_FLAME_POWER.description": "每当你消耗一张牌时，获得{Amount}点[gold]奈落生命[/gold]。",
   "NINJA_SLAYER_POWER_HELL_TORNADO_POWER.title": "地狱龙卷",
-  "NINJA_SLAYER_POWER_HELL_TORNADO_POWER.description": "在你的下个回合开始时，发射所有[gold]手里剑[/gold]并清空层数。",
+  "NINJA_SLAYER_POWER_HELL_TORNADO_POWER.description": "在你的下个回合开始时，[gold]激发[/gold]所有[gold]手里剑[/gold]。",
   "NINJA_SLAYER_POWER_SIP_POWER.title": "啜饮",
   "NINJA_SLAYER_POWER_SIP_POWER.description": "接下来{Amount}次回合开始时，[gold]茶道呼吸[/gold]1。",
   "NINJA_SLAYER_POWER_SIP_POWER.smartDescription": "接下来{Amount}次回合开始时，[gold]茶道呼吸[/gold]1。",
@@ -95,5 +95,6 @@
   "NINJA_SLAYER_POWER_STRETCH_POWER.smartDescription": "下一次你获得[gold]格挡[/gold]时，获得额外[blue]{Amount}[/blue]点[gold]格挡[/gold]。",
   "NINJA_SLAYER_POWER_SHURIKEN_AIM_POWER.title": "标靶",
   "NINJA_SLAYER_POWER_SHURIKEN_AIM_POWER.description": "受到的[gold]手里剑[/gold]伤害增加[blue]50%[/blue]，且会被[gold]手里剑[/gold]优先攻击。",
-  "NINJA_SLAYER_POWER_SHURIKEN_AIM_POWER.smartDescription": "受到的[gold]手里剑[/gold]伤害增加[blue]50%[/blue]，且会被[gold]手里剑[/gold]优先攻击。\n持续[blue]{Amount}[/blue]回合。"
+  "NINJA_SLAYER_POWER_SHURIKEN_AIM_POWER.smartDescription": "受到的[gold]手里剑[/gold]伤害增加[blue]50%[/blue]，且会被[gold]手里剑[/gold]优先攻击。\n持续[blue]{Amount}[/blue]回合。",
+  "NINJA_SLAYER_POWER_HELL_TORNADO_POWER.smartDescription": "在你的下个回合开始时，[gold]激发[/gold]所有[gold]手里剑[/gold]{Amount}次。"
 }

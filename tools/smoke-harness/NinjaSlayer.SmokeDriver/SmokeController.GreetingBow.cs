@@ -41,6 +41,24 @@ internal sealed partial class SmokeController
             var node = NCombatRoom.Instance!.GetCreatureNode(creature)!;
             var anchor = node.Visuals.GetNode<Node2D>("AirborneAnchor");
             var body = (Sprite2D)node.Body;
+            // Verify the untouched enemy spawn pose before CombatFacingTurn touches the sprite.
+            Require(!body.FlipH && body.Transform.Determinant() > 0f,
+                $"{model.Id} spawn pose did not keep its unflipped left-authored sprite.");
+            {
+                var baseline = anchor.Transform;
+                Vector2 head = new(0f, body.GetRect().Position.Y);
+                var before = body.GetGlobalTransformWithCanvas() * head;
+                using (var bow = (IDisposable)AccessTools.GetDeclaredConstructors(bowType).Single().Invoke([creature]))
+                {
+                    AccessTools.Method(bowType, "Apply").Invoke(bow, [.35f]);
+                    await WaitFrames(2);
+                    var after = body.GetGlobalTransformWithCanvas() * head;
+                    float dx = after.X - before.X;
+                    _checkpoints.Write("greetingbow.spawn", data: new JsonObject { ["model"] = model.Id.ToString(), ["headDeltaX"] = dx });
+                    Require(dx < -1f, $"{model.Id} default spawn greeting leaned away from Ninja Slayer on the left.");
+                }
+                Require(anchor.Transform.IsEqualApprox(baseline), "Default spawn bow did not restore its original body transform.");
+            }
             var controller = AccessTools.Method(facingType, "Ensure").Invoke(null, [node]);
             foreach (bool left in new[] { true, false })
             foreach (float scale in new[] { 1f, 1.4f })
@@ -48,6 +66,8 @@ internal sealed partial class SmokeController
                 node.Scale = Vector2.One * scale;
                 AccessTools.Method(facingType, "SetFacing").Invoke(controller, [left, true]);
                 await WaitFrames(6);
+                Require(body.FlipH == !left && body.Transform.Determinant() > 0f,
+                    $"{model.Id} CombatFacingTurn({left}) did not use FlipH with positive determinant.");
                 var baseline = anchor.Transform;
                 var rootBefore = node.GetGlobalTransform();
                 var health = node.GetNode<Control>("%HealthBar");

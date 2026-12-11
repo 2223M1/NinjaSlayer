@@ -28,10 +28,10 @@ public partial class OrbContractRunner
             using var combat = new OrbCombat(ninjaSlayer: true);
             var card = AddCard<FlameGuard>(combat, upgraded: upgraded);
             await CardCmd.AutoPlay(Choice, card, null);
-            Require(combat.Player.Creature.Block == (upgraded ? 12 : 10)
-                && combat.Player.Creature.GetPowerAmount<NarakuLifePower>() == (upgraded ? 5 : 4)
-                && PileType.Draw.GetPile(combat.Player).Cards.OfType<BlackFlame>().Count() == 1,
-                "Flame Guard must grant Block, Naraku Life and one Black Flame.");
+            Require(combat.Player.Creature.Block == 0
+                && combat.Player.Creature.GetPowerAmount<NarakuLifePower>() == (upgraded ? 14 : 11)
+                && PileType.Discard.GetPile(combat.Player).Cards.OfType<BlackFlame>().Count() == 1,
+                "Flame Guard must grant 11/14 Naraku Life without Block and add one Black Flame to discard.");
             var tea = AddCard<Chado>(combat, upgraded: upgraded);
             tea.IncreaseEnergy(3);
             int before = combat.Player.PlayerCombatState!.Energy;
@@ -41,7 +41,7 @@ public partial class OrbContractRunner
             Require(combat.Player.PlayerCombatState.Energy == before + 4 && tea.Pile?.Type == PileType.Exhaust,
                 "Upgraded Chado must retain breathing energy and native Exhaust.");
         }
-        GD.Print("PASS October cards: Flame Guard 10/12 Block + 4/5 Naraku + Black Flame; Chado 1/0 cost and preserved energy.");
+        GD.Print("PASS October cards: Flame Guard 11/14 Naraku + discard Black Flame; Chado 1/0 cost and preserved energy.");
 
         string hostLoc = System.Environment.GetEnvironmentVariable("NINJASLAYER_CONTRACT_HOST_LOCALIZATION")
             ?? throw new InvalidOperationException("Specify exact host localization for event contracts.");

@@ -74,15 +74,15 @@ internal sealed partial class SmokeController
         await CapturePresentation("hell-tornado-landed");
         _checkpoints.Write("hell-tornado.presentation-completed");
 
-        var potion = await PotionCmd.TryToProcure<ZbrAmpoulePotion>(player);
+        var potion = await PotionCmd.TryToProcure<NinjaSlayer.Potions.ZbrAmpoulePotion>(player);
         Require(potion.success, "ZBR could not be procured for smoke.");
-        int lifeBefore = player.Creature.GetPowerAmount<NarakuLifePower>();
+        int karateBefore = player.Creature.GetPowerAmount<KaratePower>();
         int strengthBefore = player.Creature.GetPowerAmount<StrengthPower>();
         await potion.potion.OnUseWrapper(choice, player.Creature);
-        Require(player.Creature.GetPowerAmount<NarakuLifePower>() == lifeBefore + 12
+        Require(player.Creature.GetPowerAmount<KaratePower>() == karateBefore + 8
             && player.Creature.GetPowerAmount<StrengthPower>() == strengthBefore
             && NinjaSlayerFormState.GetPresentation(player.Creature).Kind == NinjaSlayerFormKind.Normal,
-            "ZBR changed Strength or form, or granted the wrong Naraku Life.");
+            "ZBR changed Strength or form, or granted the wrong Karate.");
         await PlayerCmd.SetEnergy(10, player);
         var formCard = combat.CreateCard<NarakuForm>(player);
         await CardPileCmd.Add(formCard, PileType.Hand);

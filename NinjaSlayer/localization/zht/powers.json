@@ -16,7 +16,7 @@
   "NINJA_SLAYER_POWER_DARK_COUNTER_POWER.title": "黑暗反擊",
   "NINJA_SLAYER_POWER_DARK_COUNTER_POWER.description": "再受到{Amount}段攻擊後，立即反擊，對攻擊者造成{Damage}點傷害。此傷害受到攻擊效果加成。",
   "NINJA_SLAYER_POWER_MOTION_AND_STILLNESS_POWER.title": "動靜相生",
-  "NINJA_SLAYER_POWER_MOTION_AND_STILLNESS_POWER.description": "本回合每打出一張技能牌，[gold]茶道呼吸[/gold]{Amount}。",
+  "NINJA_SLAYER_POWER_MOTION_AND_STILLNESS_POWER.description": "本回合每打出一張技能牌，[gold]茶道呼吸[/gold] {Amount}。",
   "NINJA_SLAYER_POWER_COMPOSURE_POWER.title": "從容",
   "NINJA_SLAYER_POWER_COMPOSURE_POWER.description": "每當你丟棄一張牌，獲得{Amount}層[gold]伸展[/gold]。",
   "NINJA_SLAYER_POWER_TRAINING_POWER.title": "修行",
@@ -53,7 +53,7 @@
   "NINJA_SLAYER_POWER_DEVOUR_FLAME_POWER.title": "噬火",
   "NINJA_SLAYER_POWER_DEVOUR_FLAME_POWER.description": "每當你消耗一張牌時，獲得{Amount}點[gold]奈落生命[/gold]。",
   "NINJA_SLAYER_POWER_HELL_TORNADO_POWER.title": "地獄龍捲",
-  "NINJA_SLAYER_POWER_HELL_TORNADO_POWER.description": "在你的下個回合開始時，發射所有[gold]手裏劍[/gold]並清空層數。",
+  "NINJA_SLAYER_POWER_HELL_TORNADO_POWER.description": "在你的下個回合開始時，[gold]激發[/gold]所有[gold]手裏劍[/gold]。",
   "NINJA_SLAYER_POWER_SIP_POWER.title": "啜飲",
   "NINJA_SLAYER_POWER_SIP_POWER.description": "接下來{Amount}次回合開始時，[gold]茶道呼吸[/gold]1。",
   "NINJA_SLAYER_POWER_SIP_POWER.smartDescription": "接下來{Amount}次回合開始時，[gold]茶道呼吸[/gold]1。",
@@ -95,5 +95,6 @@
   "NINJA_SLAYER_POWER_STRETCH_POWER.smartDescription": "下次你透過卡牌獲得[gold]格擋[/gold]時，額外獲得 [blue]{Amount}[/blue] 點[gold]格擋[/gold]。",
   "NINJA_SLAYER_POWER_SHURIKEN_AIM_POWER.title": "標靶",
   "NINJA_SLAYER_POWER_SHURIKEN_AIM_POWER.description": "受到的[gold]手裡劍[/gold]傷害增加[blue]50%[/blue]，且會被[gold]手裡劍[/gold]優先攻擊。",
-  "NINJA_SLAYER_POWER_SHURIKEN_AIM_POWER.smartDescription": "受到的[gold]手裡劍[/gold]傷害增加[blue]50%[/blue]，且會被[gold]手裡劍[/gold]優先攻擊。\n持續[blue]{Amount}[/blue]回合。"
+  "NINJA_SLAYER_POWER_SHURIKEN_AIM_POWER.smartDescription": "受到的[gold]手裡劍[/gold]傷害增加[blue]50%[/blue]，且會被[gold]手裡劍[/gold]優先攻擊。\n持續[blue]{Amount}[/blue]回合。",
+  "NINJA_SLAYER_POWER_HELL_TORNADO_POWER.smartDescription": "在你的下個回合開始時，[gold]激發[/gold]所有[gold]手裏劍[/gold]{Amount}次。"
 }

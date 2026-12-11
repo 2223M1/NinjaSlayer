@@ -93,14 +93,14 @@ public partial class OrbContractRunner
             {
                 await AddStock(combat.Player, 3);
                 _throwTimes = [];
-                if (kind == 0)
+                if (kind is 0 or 1)
                 {
-                    var power = await PowerCmd.Apply<HellTornadoPower>(Choice, combat.Player.Creature, 1, combat.Player.Creature, null);
+                    var power = await PowerCmd.Apply<HellTornadoPower>(Choice, combat.Player.Creature, kind == 1 ? 2 : 1, combat.Player.Creature, null);
                     await power!.AfterAutoPrePlayPhaseEnteredEarly(Choice, combat.Player);
                 }
                 else
                 {
-                    var card = kind == 1 ? AddCard<Moonsault>(combat) : (MegaCrit.Sts2.Core.Models.CardModel)AddCard<SpiralJump>(combat);
+                    var card = AddCard<SpiralJump>(combat);
                     object lease = AccessTools.Method(rapid, "Begin").Invoke(null, [card])!;
                     try { await CardCmd.AutoPlay(Choice, card, null); }
                     finally { AccessTools.Method(lease.GetType(), "RestoreCallerContext").Invoke(lease, null); }
@@ -109,7 +109,7 @@ public partial class OrbContractRunner
                     && _throwTimes.Zip(_throwTimes.Skip(1)).All(pair => Math.Abs(pair.Second - pair.First - .15f) < .0001f),
                     $"Volley {kind} changed shot count or added recovery between releases: {string.Join(", ", _throwTimes)}");
             }
-            GD.Print("PASS three-stock volley release intervals: Hell Tornado 3, Moonsault 6, Spiral Jump 3; 150ms each.");
+            GD.Print("PASS three-stock volley release intervals: Hell Tornado(1) 3, Hell Tornado(2) 6, Spiral Jump 3; 150ms each.");
         }
         finally
         {

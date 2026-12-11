@@ -16,33 +16,33 @@ public partial class OrbContractRunner
         {
             using var combat = new OrbCombat();
             var card = AddCard<BreakthroughBlow>(combat, upgraded: upgraded);
+            Require(card.EnergyCost.GetWithModifiers(CostModifiers.Local) == 0,
+                "Breakthrough Blow must cost zero energy.");
             var owner = combat.Player.Creature;
             if (stock > 0) await AddStock(combat.Player, stock);
             card.UpdateDynamicVarPreview(CardPreviewMode.Normal, combat.Enemy, card.DynamicVars);
-            Require(card.DynamicVars.Damage.PreviewValue == (upgraded ? 9 : 6),
-                "Focused Blows must display fixed 6/9 damage independently of Shuriken stock.");
+            int baseDamage = upgraded ? 14 : 10;
+            Require(card.DynamicVars.Damage.PreviewValue == baseDamage,
+                "Breakthrough Blow must display fixed 10/14 damage independently of Shuriken stock.");
             await PowerCmd.Apply<StrengthPower>(Choice, owner, 3, owner, null);
             await PowerCmd.Apply<VigorPower>(Choice, owner, 7, owner, null);
             await PowerCmd.Apply<WeakPower>(Choice, owner, 1, combat.Enemy, null);
             await PowerCmd.Apply<VulnerablePower>(Choice, combat.Enemy, 1, owner, null);
             card.UpdateDynamicVarPreview(CardPreviewMode.Normal, combat.Enemy, card.DynamicVars);
-            decimal preview = ((upgraded ? 9 : 6) + 10) * .75m * 1.5m;
+            decimal preview = (baseDamage + 10) * .75m * 1.5m;
 #if NINJASLAYER_CHANNEL_PREVIEW
             decimal expectedPreview = (int)preview;
 #else
             decimal expectedPreview = preview;
 #endif
-            var strike = AddCard<StrikeIronclad>(combat, upgraded: upgraded);
-            strike.UpdateDynamicVarPreview(CardPreviewMode.Normal, combat.Enemy, strike.DynamicVars);
-            Require(card.DynamicVars.Damage.PreviewValue == expectedPreview
-                && card.DynamicVars.Damage.PreviewValue == strike.DynamicVars.Damage.PreviewValue,
-                "Focused Blows must match native Strike's preview with Strength, Vigor, Weak and Vulnerable.");
+            Require(card.DynamicVars.Damage.PreviewValue == expectedPreview,
+                "Breakthrough Blow must compute native preview with Strength, Vigor, Weak and Vulnerable.");
             int expected = (int)preview;
             await CardCmd.AutoPlay(Choice, card, combat.Enemy);
             Require(combat.Enemy.CurrentHp == 1000 - expected && !owner.HasPower<VigorPower>()
                 && !owner.HasPower<FocusPower>() && combat.Stock == stock
-                && combat.Enemy.GetPowerAmount<NinjaSlayer.Powers.ShurikenAimPower>() == (upgraded ? 4 : 3),
-                "Focused Blows must deal its displayed damage, apply 3/4 Shuriken Target and preserve stock.");
+                && PileType.Discard.GetPile(combat.Player).Cards.OfType<NinjaSlayer.Cards.BusyLine>().Count() == 1,
+                "Breakthrough Blow must deal its displayed damage, add one Busy Line to discard and preserve stock.");
         }
         await VerifyShurikenAim();
         foreach (bool upgraded in new[] { false, true })

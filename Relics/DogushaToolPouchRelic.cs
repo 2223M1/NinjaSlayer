@@ -10,7 +10,7 @@ namespace NinjaSlayer.Relics;
 
 public sealed class DogushaToolPouchRelic : NinjaSlayerRelicTemplate
 {
-    public override RelicRarity Rarity => RelicRarity.Uncommon;
+    public override RelicRarity Rarity => RelicRarity.Shop;
 
     protected override IEnumerable<IHoverTip> AdditionalHoverTips => [HoverTipFactory.FromOrb<ShurikenOrb>()];
 

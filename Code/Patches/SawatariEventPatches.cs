@@ -127,7 +127,7 @@ internal static class SawatariEventRoute
 public sealed class SawatariActRoomGenerationPatch : IPatchMethod
 {
     public static string PatchId => "ninjaslayer_sawatari_remove_from_event_queue";
-    public static string Description => "Reserve Sawatari for strong-monster unknown results.";
+    public static string Description => "Reserve Sawatari for normal-monster unknown results.";
     public static bool IsCritical => true;
 
     public static ModPatchTarget[] GetTargets() =>
@@ -155,7 +155,7 @@ public sealed class SawatariUnknownRoomRollPatch : IPatchMethod
     private static RollFrame? _currentRoll;
 
     public static string PatchId => "ninjaslayer_sawatari_unknown_monster_route";
-    public static string Description => "Replace only an eligible strong-monster unknown result with Sawatari.";
+    public static string Description => "Replace an eligible normal-monster unknown result with Sawatari.";
     public static bool IsCritical => true;
 
     public static ModPatchTarget[] GetTargets() =>
@@ -241,7 +241,6 @@ public sealed class SawatariUnknownRoomRollPatch : IPatchMethod
         EventModel sawatari = ModelDb.Event<TheMovingJungleEvent>();
         bool eligible = runState.CurrentActIndex is 0 or 2
             && NinjaSlayerContentAccess.HasNinjaSlayer(runState)
-            && !roll.Encounter.IsWeak
             && allowed.Contains(RoomType.Monster)
             && allowed.Contains(RoomType.Event)
             && !concreteRunState.VisitedEventIds.Contains(sawatari.Id)
@@ -252,8 +251,9 @@ public sealed class SawatariUnknownRoomRollPatch : IPatchMethod
         }
 
         // Use the generated run pool: it already includes shared events and unlock filtering.
-        // Sawatari occupies one additional equal-weight slot, routed through monster rooms.
-        int validEventCount = 1 + SawatariEventRoute.GetRoomSet(roll.Act).events.Count(eventModel =>
+        // Sawatari is routed out of unknown monster rooms without taking a slot in RoomSet.events,
+        // so matching one ordinary event uses validEventCount directly (not 1 + validEventCount).
+        int validEventCount = SawatariEventRoute.GetRoomSet(roll.Act).events.Count(eventModel =>
             eventModel.IsAllowed(concreteRunState)
             && !concreteRunState.VisitedEventIds.Contains(eventModel.Id));
         float eventOdds = Math.Max(0f, 1f - Math.Max(0f, roll.OriginalMonsterOdds)

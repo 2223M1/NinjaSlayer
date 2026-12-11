@@ -402,7 +402,6 @@ internal sealed class SawatariEventSession
             {
                 combatRoom.AddExtraReward(player,
                     new RelicReward(ModelDb.Relic<BioBambooSplintRelic>().ToMutable(), player));
-                combatRoom.AddExtraReward(player, new RelicReward(player));
             }
 
             foreach (TheMovingJungleEvent eventModel in _events)

@@ -45,25 +45,28 @@ internal sealed partial class SmokeController
         var enemy = state.HittableEnemies.First();
         enemy.SetMaxHpInternal(1000);
         enemy.SetCurrentHpInternal(1000);
+        await bamboo.AfterSideTurnStart(player.Creature.Side, [player.Creature], state);
+        Require(player.Creature.GetPowerAmount<RegenPower>() == 3, "Bio-Ingot did not grant native Regen.");
+        await fragment.BeforeCombatStart();
         for (int i = 0; i < 2; i++)
         {
+            int enemyHpBefore = enemy.CurrentHp;
             var strike = state.CreateCard<StrikeIronclad>(player);
             await CardPileCmd.Add(strike, PileType.Hand);
             await CardCmd.AutoPlay(choice, strike, enemy);
-            Require(bamboo.DisplayAmount == (i == 0 ? 1 : 0), "Rendered Bamboo counter differs from attacks played.");
+            Require(enemy.CurrentHp == enemyHpBefore - (i == 0 ? 12 : 6), "Rendered Beppin Shard extra hit mismatch.");
             await WaitFrames(20);
             SaveScreenshot(Path.Combine(directory, $"bamboo-{i + 1}-attacks.png"));
         }
-        Require(player.Creature.GetPowerAmount<PlatingPower>() == 1, "Bamboo did not grant native Plating.");
         for (int i = 0; i < 5; i++) await CardPileCmd.Add(state.CreateCard<DefendIronclad>(player), PileType.Draw);
         await PowerCmd.Apply<NarakuLifePower>(choice, player.Creature, 2, player.Creature, null);
         int hp = player.Creature.CurrentHp;
         int hand = PileType.Hand.GetPile(player).Cards.Count;
         var results = await CreatureCmd.Damage(choice, player.Creature, 2, ValueProp.Unpowered, enemy);
         Require(player.Creature.CurrentHp == hp && !player.Creature.HasPower<NarakuLifePower>()
-            && results.Single().UnblockedDamage == 0 && player.Creature.GetPowerAmount<KaratePower>() == 7
-            && puzzle.UsedThisCombat && PileType.Hand.GetPile(player).Cards.Count == hand + 3,
-            "Rendered Naraku absorption did not trigger Fragment and native Puzzle exactly once.");
+            && results.Single().UnblockedDamage == 0 && !puzzle.UsedThisCombat
+            && PileType.Hand.GetPile(player).Cards.Count == hand,
+            "Rendered Naraku absorption must prevent real HP loss and native Puzzle trigger.");
         await WaitFrames(30);
         SaveScreenshot(Path.Combine(directory, "naraku-relics-triggered.png"));
         _checkpoints.Write("event-relics.counter-and-naraku");

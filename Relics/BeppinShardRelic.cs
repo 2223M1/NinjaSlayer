@@ -1,40 +1,75 @@
-using MegaCrit.Sts2.Core.Combat;
-using MegaCrit.Sts2.Core.Commands;
-using MegaCrit.Sts2.Core.Entities.Creatures;
+using MegaCrit.Sts2.Core.Commands.Builders;
+using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Relics;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
-using MegaCrit.Sts2.Core.HoverTips;
-using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Rooms;
-using MegaCrit.Sts2.Core.ValueProps;
-using NinjaSlayer.Powers;
 
 namespace NinjaSlayer.Relics;
 
 public sealed class BeppinShardRelic : NinjaSlayerRelicTemplate
 {
     private bool _usedThisCombat;
+    private CardPlay? _activeFirstAttackPlay;
 
     public override RelicRarity Rarity => RelicRarity.Event;
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<KaratePower>("Karate", 7)];
-    protected override IEnumerable<IHoverTip> AdditionalHoverTips =>
-        [HoverTipFactory.FromPower<KaratePower>()];
 
-    public override async Task AfterDamageReceived(PlayerChoiceContext choiceContext, Creature target,
-        DamageResult result, ValueProp props, Creature? dealer, CardModel? cardSource)
+    public override Task BeforeCombatStart()
     {
-        if (!CombatManager.Instance.IsInProgress || target != Owner.Creature || _usedThisCombat
-            || result.UnblockedDamage <= 0) return;
-        _usedThisCombat = true;
-        Flash();
-        await PowerCmd.Apply<KaratePower>(choiceContext, Owner.Creature,
-            DynamicVars["Karate"].BaseValue, Owner.Creature, null);
+        _usedThisCombat = false;
+        _activeFirstAttackPlay = null;
+        Status = RelicStatus.Active;
+        return Task.CompletedTask;
+    }
+
+    public override Task BeforeCardPlayed(CardPlay cardPlay)
+    {
+        if (!_usedThisCombat
+            && _activeFirstAttackPlay == null
+            && cardPlay.Card.Owner == Owner
+            && cardPlay.Card.Type == CardType.Attack)
+        {
+            _activeFirstAttackPlay = cardPlay;
+            Flash();
+        }
+
+        return Task.CompletedTask;
+    }
+
+    public override int ModifyAttackHitCount(AttackCommand attack, int hitCount)
+    {
+        if (_usedThisCombat
+            || attack.ModelSource is not CardModel { Type: CardType.Attack } card
+            || card.Owner != Owner)
+        {
+            return hitCount;
+        }
+
+        if (_activeFirstAttackPlay != null && card != _activeFirstAttackPlay.Card)
+        {
+            return hitCount;
+        }
+
+        return hitCount + 1;
+    }
+
+    public override Task AfterCardPlayed(PlayerChoiceContext choiceContext, CardPlay cardPlay)
+    {
+        if (cardPlay == _activeFirstAttackPlay)
+        {
+            _usedThisCombat = true;
+            _activeFirstAttackPlay = null;
+            Status = RelicStatus.Normal;
+        }
+
+        return Task.CompletedTask;
     }
 
     public override Task AfterCombatEnd(CombatRoom room)
     {
         _usedThisCombat = false;
+        _activeFirstAttackPlay = null;
+        Status = RelicStatus.Normal;
         return Task.CompletedTask;
     }
 }

@@ -53,7 +53,7 @@
   "NINJA_SLAYER_POWER_DEVOUR_FLAME_POWER.title": "Pożeranie ognia",
   "NINJA_SLAYER_POWER_DEVOUR_FLAME_POWER.description": "Za każdym razem, gdy [gold]wyczerpiesz[/gold] kartę, zyskaj {Amount} pkt. [gold]Życia Naraku[/gold].",
   "NINJA_SLAYER_POWER_HELL_TORNADO_POWER.title": "Piekielne tornado",
-  "NINJA_SLAYER_POWER_HELL_TORNADO_POWER.description": "Na początku następnej tury wystrzel WSZYSTKIE [gold]Shurikeny[/gold] i utrać WSZYSTKIE ładunki.",
+  "NINJA_SLAYER_POWER_HELL_TORNADO_POWER.description": "Na początku następnej tury [gold]Wyładuj[/gold] WSZYSTKIE [gold]Shurikeny[/gold].",
   "NINJA_SLAYER_POWER_SIP_POWER.title": "Łyk",
   "NINJA_SLAYER_POWER_SIP_POWER.description": "Na początku {Amount:plural:następnej tury|następnych {} tur|następnych {} tur}: [gold]Oddech Chado[/gold] 1.",
   "NINJA_SLAYER_POWER_SIP_POWER.smartDescription": "Na początku {Amount:plural:następnej tury|następnych {} tur|następnych {} tur}: [gold]Oddech Chado[/gold] 1.",
@@ -95,5 +95,6 @@
   "NINJA_SLAYER_POWER_STRETCH_POWER.smartDescription": "Następnym razem, gdy zyskasz [gold]Blok[/gold], zyskaj dodatkowe [blue]{Amount}[/blue] pkt. [gold]Bloku[/gold].",
   "NINJA_SLAYER_POWER_SHURIKEN_AIM_POWER.title": "Cel shurikenów",
   "NINJA_SLAYER_POWER_SHURIKEN_AIM_POWER.description": "Otrzymuje o [blue]50%[/blue] więcej obrażeń od [gold]Shuriken[/gold] i staje się ich priorytetowym celem.",
-  "NINJA_SLAYER_POWER_SHURIKEN_AIM_POWER.smartDescription": "Otrzymuje o [blue]50%[/blue] więcej obrażeń od [gold]Shuriken[/gold] i staje się ich priorytetowym celem.\nTrwa [blue]{Amount}[/blue] tury."
+  "NINJA_SLAYER_POWER_SHURIKEN_AIM_POWER.smartDescription": "Otrzymuje o [blue]50%[/blue] więcej obrażeń od [gold]Shuriken[/gold] i staje się ich priorytetowym celem.\nTrwa [blue]{Amount}[/blue] tury.",
+  "NINJA_SLAYER_POWER_HELL_TORNADO_POWER.smartDescription": "Na początku następnej tury [gold]Wyładuj[/gold] WSZYSTKIE [gold]Shurikeny[/gold] {Amount} razy."
 }

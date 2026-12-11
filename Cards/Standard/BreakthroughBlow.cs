@@ -12,11 +12,12 @@ namespace NinjaSlayer.Cards.Standard;
 
 public sealed class BreakthroughBlow : NinjaSlayerCommonCard
 {
-    public BreakthroughBlow() : base(nameof(BreakthroughBlow), 1, CardType.Attack, TargetType.AnyEnemy) { }
-    protected override IEnumerable<IHoverTip> AdditionalHoverTips => [HoverTipFactory.FromPower<ShurikenAimPower>()];
+    public BreakthroughBlow() : base(nameof(BreakthroughBlow), 0, CardType.Attack, TargetType.AnyEnemy) { }
+    protected override IEnumerable<IHoverTip> AdditionalHoverTips =>
+        HoverTipFactory.FromCardWithCardHoverTips<BusyLine>();
     protected override IEnumerable<DynamicVar> CanonicalVars =>
     [
-        new DamageVar(6, ValueProp.Move), new PowerVar<ShurikenAimPower>(3)
+        new DamageVar(10, ValueProp.Move)
     ];
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
@@ -27,13 +28,11 @@ public sealed class BreakthroughBlow : NinjaSlayerCommonCard
             .WithAttackerAnim("SlowAttack", Owner.Character.AttackAnimDelay)
             .Targeting(cardPlay.Target!)
             .ExecuteWithFinisher(choiceContext, this, cardPlay);
-        await PowerCmd.Apply<ShurikenAimPower>(choiceContext, cardPlay.Target!,
-            DynamicVars[nameof(ShurikenAimPower)].BaseValue, Owner.Creature, this);
+        await NinjaSlayerCardCmd.AddGeneratedCard<BusyLine>(Owner, PileType.Discard);
     }
 
     protected override void OnUpgrade()
     {
-        DynamicVars.Damage.UpgradeValueBy(3);
-        DynamicVars[nameof(ShurikenAimPower)].UpgradeValueBy(1);
+        DynamicVars.Damage.UpgradeValueBy(4);
     }
 }

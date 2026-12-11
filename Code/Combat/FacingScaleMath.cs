@@ -19,4 +19,10 @@ internal static class FacingScaleMath
         float.IsFinite(scaleX) && MathF.Abs(scaleX) > MinimumMagnitude
             ? scaleX < 0f
             : fallback;
+
+    public static bool IsBodyFacingLeft(bool authoredLeft, bool flipH, bool mirroredTransform) =>
+        authoredLeft ? flipH == mirroredTransform : mirroredTransform;
+
+    public static float BowFacingSign(bool authoredLeft, bool flipH, bool mirroredTransform) =>
+        IsBodyFacingLeft(authoredLeft, flipH, mirroredTransform) ? -1f : 1f;
 }

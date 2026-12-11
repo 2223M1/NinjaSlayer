@@ -377,13 +377,18 @@ public partial class OrbContractRunner
         {
             using var combat = new OrbCombat();
             var gather = AddCard<GatherKi>(combat, upgraded: upgraded);
-            var tea = AddCard<Chado>(combat);
-            tea.IncreaseEnergy(4);
-            using var selector = UseCardSelector(new SelectCards(_ => [tea]));
+            Require(gather.EnergyCost.GetWithModifiers(CostModifiers.Local) == (upgraded ? 0 : 1)
+                && !gather.Keywords.Contains(CardKeyword.Retain),
+                "Gather Ki costs 1/0 energy and does not retain.");
+            var d1 = AddCard<DefendIronclad>(combat, PileType.Discard);
+            var d2 = AddCard<StrikeIronclad>(combat, PileType.Discard);
+            var untouched = AddCard<Wound>(combat, PileType.Discard);
+            using var selector = UseCardSelector(new SelectCards(_ => [d1, d2]));
             await CardCmd.AutoPlay(Choice, gather, null);
-            Require(combat.Player.Creature.GetPowerAmount<KaratePower>() == (upgraded ? 15 : 10)
-                && tea.Pile?.Type == PileType.Exhaust && gather.EnergyCost.GetWithModifiers(CostModifiers.Local) == 1,
-                "Gather Ki must multiply the selected Chado's accumulated energy by two/three without reducing its cost.");
+            Require(PileType.Discard.GetPile(combat.Player).Cards.OfType<Chado>().Count() == 2
+                && untouched.Pile?.Type == PileType.Discard
+                && d1.Pile == null && d2.Pile == null,
+                "Gather Ki must transform the two selected discard-pile cards into Chado in the discard pile.");
         }
         foreach (bool upgraded in new[] { false, true })
         {

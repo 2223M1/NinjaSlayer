@@ -142,9 +142,9 @@ public partial class OrbContractRunner
             await CardCmd.AutoPlay(Choice, ordinary, null);
             var next = AddCard<MegaCrit.Sts2.Core.Models.Cards.StrikeIronclad>(combat);
             await CardCmd.AutoPlay(Choice, next, combat.Enemy);
-            Require(combat.Player.Creature.Block == (upgraded ? 9 : 6) && next.Pile?.Type == PileType.Hand
+            Require(combat.Player.Creature.Block == (upgraded ? 8 : 5) && next.Pile?.Type == PileType.Hand
                 && !combat.Player.Creature.HasPower<CrossGuardPower>(),
-                "Cross Guard grants 6/9 Block and returns the next played card to hand once.");
+                "Cross Guard grants 5/8 Block and returns the next played card to hand once.");
         }
         using (var combat = new OrbCombat())
         {
@@ -174,7 +174,7 @@ public partial class OrbContractRunner
             await CardCmd.AutoPlay(Choice, exhaust, null);
             Require(exhaust.Pile?.Type == PileType.Exhaust, "Expired Cross Guard cannot return a later card.");
         }
-        GD.Print("PASS Guard Stance base/upgrade, AOE, multihit, stacking, exclusions and ownership; Ninja Taunt native retention; Cross Guard 6/9 Block and return to hand");
+        GD.Print("PASS Guard Stance base/upgrade, AOE, multihit, stacking, exclusions and ownership; Ninja Taunt native retention; Cross Guard 5/8 Block and return to hand");
     }
 
     private static async Task VerifyStrongShurikenRetention()
@@ -223,7 +223,101 @@ public partial class OrbContractRunner
         Require(player.Deck.Cards.OfType<ZazenDrink>().Count() == 1
             && player.Deck.Cards.OfType<MegaCrit.Sts2.Core.Models.Cards.PoorSleep>().Count() == 2,
             "Nancy must still grant one Zazen Drink and two Poor Sleep.");
+        await VerifyNancyRelicsAndCardReworks();
         GD.Print("PASS Darv's One Body One Soul and Nancy's Zazen Drink use their native acquisition flows");
+    }
+
+    private static async Task VerifyNancyRelicsAndCardReworks()
+    {
+        var nancy = ModelDb.AncientEvent<NinjaSlayer.Ancients.NancyLee>();
+        Require(nancy.AllPossibleOptions.Count() == 10,
+            "Nancy Lee must offer the expanded 10-relic (3+3+4) pool.");
+
+        foreach (bool upgraded in new[] { false, true })
+        {
+            using var combat = new OrbCombat();
+            var zazen = AddCard<ZazenDrink>(combat, upgraded: upgraded);
+            Require(zazen.EnergyCost.GetWithModifiers(CostModifiers.Local) == (upgraded ? 0 : 1)
+                && zazen.Keywords.Contains(CardKeyword.Exhaust)
+                && !zazen.Keywords.Contains(CardKeyword.Retain),
+                "Zazen Drink costs 1/0 energy and exhausts.");
+            var h1 = AddCard<DefendIronclad>(combat);
+            var h2 = AddCard<Wound>(combat);
+            for (int i = 0; i < 12; i++) AddCard<StrikeIronclad>(combat, PileType.Draw);
+            await CardCmd.AutoPlay(Choice, zazen, null);
+            Require(zazen.Pile?.Type == PileType.Exhaust && h1.Pile?.Type == PileType.Exhaust && h2.Pile?.Type == PileType.Exhaust
+                && PileType.Hand.GetPile(combat.Player).Cards.Count == CardPile.MaxCardsInHand,
+                "Zazen Drink must exhaust all other cards in hand, refill hand to max capacity and exhaust itself.");
+
+            var regulate = AddCard<RegulateBreath>(combat, upgraded: upgraded);
+            await CardCmd.AutoPlay(Choice, regulate, null);
+            Require(combat.Player.Creature.Block == (upgraded ? 9 : 6),
+                "Regulate Breath must grant 6/9 Block.");
+
+            var catapult = AddCard<CatapultThrow>(combat, upgraded: upgraded);
+            Require(catapult.EnergyCost.GetWithModifiers(CostModifiers.Local) == 2, "Catapult Throw starts at 2 energy.");
+            var tea1 = AddCard<Chado>(combat);
+            var tea2 = AddCard<Chado>(combat, PileType.Discard);
+            await CardCmd.Exhaust(Choice, tea1);
+            Require(catapult.EnergyCost.GetWithModifiers(CostModifiers.Local) == 1,
+                "Exhausting an owned Chado must reduce Catapult Throw's cost by 1 until played.");
+            await CardCmd.Exhaust(Choice, tea2);
+            Require(catapult.EnergyCost.GetWithModifiers(CostModifiers.Local) == 0,
+                "Exhausting a second owned Chado across any pile reduces Catapult Throw's cost to 0.");
+            foreach (var old in PileType.Hand.GetPile(combat.Player).Cards.Where(c => c != catapult).ToArray())
+                await CardPileCmd.RemoveFromCombat(old);
+            int hpBefore = combat.Enemy.CurrentHp;
+            await CardCmd.AutoPlay(Choice, catapult, combat.Enemy);
+            Require(combat.Enemy.CurrentHp == hpBefore - (upgraded ? 14 : 13)
+                && PileType.Hand.GetPile(combat.Player).Cards.Count == (upgraded ? 2 : 1)
+                && catapult.EnergyCost.GetWithModifiers(CostModifiers.Local) == 2,
+                "Playing Catapult Throw deals 13/14, draws 1/2, and resets its until-played cost reduction.");
+
+            await AddStock(combat.Player, 3);
+            var tornado = AddCard<HellTornado>(combat, upgraded: upgraded);
+            await CardCmd.AutoPlay(Choice, tornado, null);
+            Require(combat.Stock == 3 && combat.Player.Creature.GetPowerAmount<HellTornadoPower>() == 2
+                && combat.Player.Creature.GetPowerAmount<SoarPower>() == 1,
+                "Hell Tornado grants 1 Soar and 2 HellTornadoPower stacks without doubling Shuriken stock immediately.");
+            int hpTornado = combat.Enemy.CurrentHp;
+            await combat.Player.Creature.GetPower<HellTornadoPower>()!.AfterAutoPrePlayPhaseEnteredEarly(Choice, combat.Player);
+            Require(combat.Enemy.CurrentHp == hpTornado - 36 && combat.Stock == 0,
+                "Hell Tornado triggers Shuriken twice on the next turn start and clears stock.");
+        }
+
+        using (var combat = new OrbCombat())
+        {
+            var derringer = ModelDb.Relic<DerringerRelic>().ToMutable();
+            combat.Player.AddRelicInternal(derringer);
+            for (int i = 0; i < 6; i++) AddCard<StrikeIronclad>(combat, PileType.Draw);
+            var c1 = AddCard<DefendIronclad>(combat);
+            var c2 = AddCard<DefendIronclad>(combat);
+            var c3 = AddCard<DefendIronclad>(combat);
+            await CardCmd.Exhaust(Choice, c1);
+            Require(!PileType.Hand.GetPile(combat.Player).Cards.OfType<StrikeIronclad>().Any(),
+                "Derringer must not trigger on Exhaust.");
+            await CardCmd.Discard(Choice, c2);
+            Require(PileType.Hand.GetPile(combat.Player).Cards.OfType<StrikeIronclad>().Count() == 2,
+                "Derringer must draw 2 cards on the first discard of the turn.");
+            await CardCmd.Discard(Choice, c3);
+            Require(PileType.Hand.GetPile(combat.Player).Cards.OfType<StrikeIronclad>().Count() == 2,
+                "Derringer must trigger only once per turn.");
+        }
+
+        using (var combat = new OrbCombat())
+        {
+            var keyboard = (CarbonKeyboardRelic)ModelDb.Relic<CarbonKeyboardRelic>().ToMutable();
+            combat.Player.AddRelicInternal(keyboard);
+            await PlayerCmd.SetEnergy(10, combat.Player);
+            for (int i = 0; i < 4; i++)
+                await CardCmd.AutoPlay(Choice, AddCard<DefendIronclad>(combat), null);
+            var reloaded = (CarbonKeyboardRelic)RelicModel.FromSerializable(keyboard.ToSerializable());
+            Require(reloaded.CardsPlayed == 4, "Carbon Keyboard counter must persist across serialization.");
+            int energyBefore = combat.Player.PlayerCombatState!.Energy;
+            await CardCmd.AutoPlay(Choice, AddCard<DefendIronclad>(combat), null);
+            Require(combat.Player.PlayerCombatState.Energy == energyBefore + 1 && keyboard.CardsPlayed == 0,
+                "Carbon Keyboard must grant 1 energy on every 5th card played.");
+        }
     }
 
     private static async Task VerifyChadoGeneration()
@@ -302,13 +396,24 @@ public partial class OrbContractRunner
         using var combat = new OrbCombat(ninjaSlayer: true);
         Require(NinjaSlayerFormState.GetPresentation(combat.Player.Creature).Kind == NinjaSlayerFormKind.Normal,
             "A new combat must start in normal form.");
-        var potion = ModelDb.Potion<ZbrAmpoulePotion>().ToMutable();
+        var potion = ModelDb.Potion<NinjaSlayer.Potions.ZbrAmpoulePotion>().ToMutable();
         potion.Owner = combat.Player;
-        await (Task)AccessTools.Method(typeof(ZbrAmpoulePotion), "OnUse").Invoke(potion, [Choice, combat.Player.Creature])!;
-        Require(combat.Player.Creature.GetPowerAmount<NarakuLifePower>() == 12
+        await (Task)AccessTools.Method(typeof(NinjaSlayer.Potions.ZbrAmpoulePotion), "OnUse").Invoke(potion, [Choice, combat.Player.Creature])!;
+        Require(combat.Player.Creature.GetPowerAmount<KaratePower>() == 8
+            && combat.Player.Creature.GetPowerAmount<NarakuLifePower>() == 0
             && combat.Player.Creature.GetPowerAmount<StrengthPower>() == 0
             && NinjaSlayerFormState.GetPresentation(combat.Player.Creature).Kind == NinjaSlayerFormKind.Normal,
-            "ZBR must grant exactly 12 Naraku Life without Strength or transformation.");
+            "ZBR Syringe must grant exactly 8 Karate without Naraku Life, Strength or transformation.");
+        var matcha = ModelDb.Potion<NinjaSlayer.Potions.OrganicMatchaPotion>().ToMutable();
+        matcha.Owner = combat.Player;
+        await (Task)AccessTools.Method(typeof(NinjaSlayer.Potions.OrganicMatchaPotion), "OnUse").Invoke(matcha, [Choice, combat.Player.Creature])!;
+        Require(PileType.Hand.GetPile(combat.Player).Cards.OfType<Chado>().Count() == 1,
+            "Organic Matcha must perform Chado Breathing 3.");
+        var smokeBomb = ModelDb.Potion<NinjaSlayer.Potions.NinpouSmokeBombPotion>().ToMutable();
+        smokeBomb.Owner = combat.Player;
+        await (Task)AccessTools.Method(typeof(NinjaSlayer.Potions.NinpouSmokeBombPotion), "OnUse").Invoke(smokeBomb, [Choice, combat.Player.Creature])!;
+        Require(combat.Player.Creature.GetPowerAmount<EvasionPower>() == 1,
+            "Ninpou Smoke Bomb must grant 1 Evasion.");
         var form = await PowerCmd.Apply<NarakuFormPower>(Choice, combat.Player.Creature, 1, combat.Player.Creature, null);
         Require(NinjaSlayerFormState.GetPresentation(combat.Player.Creature).Kind == NinjaSlayerFormKind.Naraku,
             "Naraku Form must select the half-Naraku presentation.");

@@ -83,17 +83,18 @@ internal sealed partial class CombatFacingTurn : Node
     private void ApplyFacing(bool left)
     {
         Node2D drawing = _actor.Body;
-        if (_actor.Entity.Monster is ForestSawatariMonster)
+        bool authoredLeft = _actor.Entity.Monster is ForestSawatariMonster or DarkNinjaMonster;
+        if (authoredLeft)
         {
             var sprite = (Sprite2D)drawing;
             bool changed = sprite.FlipH != !left;
             sprite.Transform = YamotoKokiAllyFacingController.WithFacing(sprite.Transform, false);
             sprite.FlipH = !left;
-            if (changed) SawatariWeaponVisuals.Get(_actor.Entity)?.SyncBody();
+            if (changed && _actor.Entity.Monster is ForestSawatariMonster)
+                SawatariWeaponVisuals.Get(_actor.Entity)?.SyncBody();
         }
         else drawing.Transform = YamotoKokiAllyFacingController.WithFacing(drawing.Transform, left);
-        NinjaSlayerShadowController.Get(_actor.Entity)?.SetMirrored(
-            _actor.Entity.Monster is ForestSawatariMonster ? !left : left);
+        NinjaSlayerShadowController.Get(_actor.Entity)?.SetMirrored(authoredLeft ? !left : left);
     }
 
     private void DrawTurn()

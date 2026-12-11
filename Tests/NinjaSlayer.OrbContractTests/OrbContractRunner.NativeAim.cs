@@ -53,7 +53,7 @@ public partial class OrbContractRunner
                 && owner.GetPowerAmount<AimPower>() == (fired ? 0 : 4),
                 "Scry must spend Aim only if stock actually fires, and boost all three selected-card shots.");
         }
-        foreach (string trigger in new[] { "evoke", "moonsault", "shuffle" })
+        foreach (string trigger in new[] { "evoke", "tornado", "shuffle" })
         {
             using var combat = new OrbCombat();
             var owner = combat.Player.Creature;
@@ -61,13 +61,17 @@ public partial class OrbContractRunner
             await PowerCmd.Apply<AimPower>(Choice, owner, 4, owner, null);
             Require(combat.Orb!.EvokeVal == 10, "Stock preview must include current Aim.");
             if (trigger == "evoke") await OrbCmd.EvokeNext(Choice, combat.Player);
-            else if (trigger == "moonsault") await CardCmd.AutoPlay(Choice, AddCard<Moonsault>(combat), null);
+            else if (trigger == "tornado")
+            {
+                var tornado = await PowerCmd.Apply<HellTornadoPower>(Choice, owner, 2, owner, null);
+                await tornado!.AfterAutoPrePlayPhaseEnteredEarly(Choice, combat.Player);
+            }
             else
             {
                 await PowerCmd.Apply<BladeCyclePower>(Choice, owner, 2, owner, null);
                 await Hook.AfterShuffle(combat.State, Choice, combat.Player);
             }
-            Require(combat.Enemy.CurrentHp == 1000 - (trigger == "moonsault" ? 60 : 30)
+            Require(combat.Enemy.CurrentHp == 1000 - (trigger == "tornado" ? 60 : 30)
                 && !owner.HasPower<AimPower>(), "A whole evoke, doubled consumed volley or shuffle must share one Aim snapshot.");
             int before = combat.Enemy.CurrentHp;
             await AddStock(combat.Player, 1);
@@ -82,7 +86,8 @@ public partial class OrbContractRunner
             await PowerCmd.Apply<AimPower>(Choice, owner, 4, owner, null);
             owner.GetPower<EvokeObserver>()!.AfterStockShot =
                 () => PowerCmd.Apply<AimPower>(Choice, owner, 2, owner, null);
-            await CardCmd.AutoPlay(Choice, AddCard<Moonsault>(combat), null);
+            var tornado = await PowerCmd.Apply<HellTornadoPower>(Choice, owner, 2, owner, null);
+            await tornado!.AfterAutoPrePlayPhaseEnteredEarly(Choice, combat.Player);
             Require(combat.Enemy.CurrentHp == 940 && owner.GetPowerAmount<AimPower>() == 2,
                 "Aim gained during a volley must not alter its snapshot or be consumed with the original Aim.");
             await AddStock(combat.Player, 1);
