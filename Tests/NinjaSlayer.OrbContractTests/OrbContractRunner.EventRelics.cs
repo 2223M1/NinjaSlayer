@@ -132,7 +132,11 @@ public partial class OrbContractRunner
             if (scenario == "buffer") await PowerCmd.Apply<BufferPower>(Choice, player, 1, player, null);
             if (scenario == "evasion") await PowerCmd.Apply<EvasionPower>(Choice, player, 1, player, null);
             _ = Hook.ModifyHpLost(combat.Player.RunState, combat.State, player, 2, ValueProp.Unpowered,
-                combat.Enemy, null, HpLossHookPhase.All, out _);
+                combat.Enemy, null,
+#if NINJASLAYER_CHANNEL_PREVIEW
+                MegaCrit.Sts2.Core.Entities.Creatures.DamagePreviewTiming.Immediate,
+#endif
+                HpLossHookPhase.All, out _);
             Require(!puzzle.UsedThisCombat, "Preview activated life-loss relics.");
             var results = await CreatureCmd.Damage(Choice, player, scenario == "zero" ? 0 : 2,
                 scenario == "evasion" ? ValueProp.Move : ValueProp.Unpowered, scenario == "self" ? player : combat.Enemy);

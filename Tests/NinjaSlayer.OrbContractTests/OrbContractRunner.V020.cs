@@ -37,7 +37,11 @@ public partial class OrbContractRunner
             if (buffer) await PowerCmd.Apply<BufferPower>(Choice, player, 1, player, null);
             await CreatureCmd.GainBlock(player, 5, ValueProp.Unpowered, null);
             _ = Hook.ModifyHpLost(combat.Player.RunState, combat.State, player, 15,
-                ValueProp.Unpowered, combat.Enemy, null, HpLossHookPhase.All, out _);
+                ValueProp.Unpowered, combat.Enemy, null,
+#if NINJASLAYER_CHANNEL_PREVIEW
+                MegaCrit.Sts2.Core.Entities.Creatures.DamagePreviewTiming.Immediate,
+#endif
+                HpLossHookPhase.All, out _);
             Require(player.GetPowerAmount<NarakuLifePower>() == 20, "Damage previews must not spend Naraku Life.");
             await CreatureCmd.Damage(Choice, player, 20, ValueProp.Unpowered, combat.Enemy);
             Require(player.CurrentHp == 10 && player.GetPowerAmount<NarakuLifePower>() == 5,

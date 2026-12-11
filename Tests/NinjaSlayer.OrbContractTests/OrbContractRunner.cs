@@ -258,6 +258,8 @@ public partial class OrbContractRunner : Node
                     .MakeGenericMethod(product.GetType("NinjaSlayer.Code.Patches." + name, true)!).Invoke(null, [patcher]);
             Require(patcher.PatchAll(), "Orb patches failed to install.");
             MegaCrit.Sts2.Core.Context.LocalContext.NetId = 1;
+            AccessTools.Property(typeof(RunManager), nameof(RunManager.NetService)).SetValue(
+                RunManager.Instance, new MegaCrit.Sts2.Core.Multiplayer.NetSingleplayerGameService());
             SaveManager.Instance.InitSettingsDataForTest();
             SaveManager.Instance.InitPrefsDataForTest();
             MegaCrit.Sts2.Core.Localization.LocManager.Initialize();
