@@ -134,6 +134,6 @@ public partial class OrbContractRunner
                 "Full-hand generation retains native overflow and cannot overdraw.");
             other.PlayerCombatState!.AfterCombatEnd();
         }
-        GD.Print("PASS 1.0.13 cards: Spiral eight/twelve and one volley, Moonsault one/zero retained double volley, drawn Status, stacking, owner isolation and full hand.");
+        GD.Print("PASS 1.0.13 cards: Spiral eight/twelve and one volley, Moonsault discard and recovery, drawn Status, stacking, owner isolation and full hand.");
     }
 }

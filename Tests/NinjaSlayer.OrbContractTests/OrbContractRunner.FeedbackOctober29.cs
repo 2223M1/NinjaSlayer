@@ -153,7 +153,7 @@ public partial class OrbContractRunner
                 room.Free();
             }
         }
-        GD.Print("PASS Sawatari reporter choice: three upgrades, both decision gates released, pending turn resumed, pause cleared, duel rewards replaced.");
+        GD.Print("PASS Sawatari reporter choice: two upgrades, both decision gates released, pending turn resumed, pause cleared, duel rewards replaced.");
     }
 
     private static bool SkipOctober29Audio() => false;
