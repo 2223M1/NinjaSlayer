@@ -16,7 +16,7 @@ public sealed class RegulateBreath : NinjaSlayerCommonCard
 
     public override bool GainsBlock => true;
     protected override IEnumerable<DynamicVar> CanonicalVars =>
-        [new BlockVar(7, ValueProp.Move), new DynamicVar("Breath", 2)];
+        [new BlockVar(6, ValueProp.Move), new DynamicVar("Breath", 2)];
 
     public RegulateBreath()
         : base(nameof(RegulateBreath), 1, CardType.Skill, TargetType.Self) { }

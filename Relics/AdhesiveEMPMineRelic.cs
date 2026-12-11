@@ -3,15 +3,20 @@ using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.Entities.Relics;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
-using NinjaSlayer.Content;
-using STS2RitsuLib.Interop.AutoRegistration;
-using STS2RitsuLib.Scaffolding.Content;
+using MegaCrit.Sts2.Core.HoverTips;
+using MegaCrit.Sts2.Core.Localization.DynamicVars;
+using MegaCrit.Sts2.Core.MonsterMoves.Intents;
 
 namespace NinjaSlayer.Relics;
 
 public sealed class AdhesiveEMPMineRelic : NinjaSlayerRelicTemplate
 {
     public override RelicRarity Rarity => RelicRarity.Ancient;
+
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new EnergyVar(2)];
+
+    protected override IEnumerable<IHoverTip> AdditionalHoverTips =>
+        [HoverTipFactory.ForEnergy(this), StunIntent.GetStaticHoverTip()];
 
     public override async Task AfterPlayerTurnStart(PlayerChoiceContext choiceContext, Player player)
     {
@@ -21,7 +26,7 @@ public sealed class AdhesiveEMPMineRelic : NinjaSlayerRelicTemplate
         }
 
         Flash();
-        await PlayerCmd.LoseEnergy(2, owner);
+        await PlayerCmd.LoseEnergy(DynamicVars.Energy.IntValue, owner);
         if (owner.Creature.CombatState is not { } combatState)
         {
             return;

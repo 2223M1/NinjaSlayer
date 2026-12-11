@@ -553,6 +553,9 @@ internal static class FinisherForecast
             props,
             dealer,
             cardSource,
+#if NINJASLAYER_CHANNEL_PREVIEW
+            DamagePreviewTiming.Immediate,
+#endif
             HpLossHookPhase.BeforeOsty | HpLossHookPhase.AfterOsty,
             out _);
         // The native hook reads the real turn's shell counter. Forecasting must

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 3,
   "defaultBuildChannel": "preview",
-  "ritsuLibVersion": "0.6.16",
+  "ritsuLibVersion": "0.6.18",
   "workshop": {
     "itemId": "3776911445",
     "visibility": "public"
@@ -40,7 +40,7 @@
       }
     },
     "preview": {
-      "gameApiVersion": "0.114.0",
+      "gameApiVersion": "0.115.0",
       "ritsuLibPackageId": "STS2.RitsuLib",
       "distributionChannel": "beta",
       "runtimeAssemblies": [
@@ -52,7 +52,7 @@
         "System.IO.Hashing.dll"
       ],
       "hostContract": {
-        "moduleMvid": "5ea39e07-070b-4c4e-a0a4-4ba0e29ff9a5"
+        "moduleMvid": "6672e056-6803-48b0-bd60-8036a84e7fbd"
       }
     }
   }

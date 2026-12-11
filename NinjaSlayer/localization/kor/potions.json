@@ -1,5 +1,11 @@
 {
-  "NINJA_SLAYER_POTION_ZBR_AMPOULE_POTION.title": "ZBR 앰풀",
-  "NINJA_SLAYER_POTION_ZBR_AMPOULE_POTION.description": "[gold]나라쿠 생명[/gold]을 {NarakuLife:diff()} 얻습니다.",
-  "NINJA_SLAYER_POTION_ZBR_AMPOULE_POTION.flavor": "위험한 응급 주사."
+  "NINJA_SLAYER_POTION_ORGANIC_MATCHA_POTION.title": "유기농 말차",
+  "NINJA_SLAYER_POTION_ORGANIC_MATCHA_POTION.description": "[gold]차도 호흡[/gold] [blue]{Breath}[/blue].",
+  "NINJA_SLAYER_POTION_ORGANIC_MATCHA_POTION.flavor": "쌉싸름하고 맑은 차 한 모금이 뉴런의 안개를 걷어냅니다.",
+  "NINJA_SLAYER_POTION_ZBR_AMPOULE_POTION.title": "ZBR 주사기",
+  "NINJA_SLAYER_POTION_ZBR_AMPOULE_POTION.description": "[gold]카라테[/gold]를 [blue]{Karate}[/blue] 얻습니다.",
+  "NINJA_SLAYER_POTION_ZBR_AMPOULE_POTION.flavor": "고통과 공포가 증발하고 순수한 파괴 충동만 남습니다.",
+  "NINJA_SLAYER_POTION_NINPOU_SMOKE_BOMB_POTION.title": "인법 연막탄",
+  "NINJA_SLAYER_POTION_NINPOU_SMOKE_BOMB_POTION.description": "[gold]회피[/gold]를 [blue]{Evasion}[/blue] 얻습니다.",
+  "NINJA_SLAYER_POTION_NINPOU_SMOKE_BOMB_POTION.flavor": "하얀 연기가 터지는 순간 적흑의 그림자는 사각을 빠져나갑니다."
 }

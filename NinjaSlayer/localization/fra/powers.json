@@ -53,7 +53,7 @@
   "NINJA_SLAYER_POWER_DEVOUR_FLAME_POWER.title": "Dévorer les flammes",
   "NINJA_SLAYER_POWER_DEVOUR_FLAME_POWER.description": "Chaque fois que vous [gold]épuisez[/gold] une carte, gagnez {Amount} de [gold]Vie de Naraku[/gold].",
   "NINJA_SLAYER_POWER_HELL_TORNADO_POWER.title": "Tornade infernale",
-  "NINJA_SLAYER_POWER_HELL_TORNADO_POWER.description": "Au début de votre prochain tour, lancez TOUS vos [gold]Shuriken[/gold] et perdez TOUS leurs cumuls.",
+  "NINJA_SLAYER_POWER_HELL_TORNADO_POWER.description": "Au début de votre prochain tour, [gold]activez[/gold] TOUS vos [gold]Shuriken[/gold].",
   "NINJA_SLAYER_POWER_SIP_POWER.title": "Petite gorgée",
   "NINJA_SLAYER_POWER_SIP_POWER.description": "Au début {Amount:plural:de votre prochain tour|de vos {} prochains tours}, [gold]Respiration Chado[/gold] 1.",
   "NINJA_SLAYER_POWER_SIP_POWER.smartDescription": "Au début {Amount:plural:de votre prochain tour|de vos {} prochains tours}, [gold]Respiration Chado[/gold] 1.",
@@ -95,5 +95,6 @@
   "NINJA_SLAYER_POWER_STRETCH_POWER.smartDescription": "La prochaine fois qu'une carte vous confère de l'[gold]Armure[/gold], gagnez [blue]{Amount}[/blue] d'[gold]Armure[/gold] supplémentaire.",
   "NINJA_SLAYER_POWER_SHURIKEN_AIM_POWER.title": "Cible de shuriken",
   "NINJA_SLAYER_POWER_SHURIKEN_AIM_POWER.description": "Subit [blue]50%[/blue] de dégâts supplémentaires des [gold]Shuriken[/gold] et est ciblé en priorité par les [gold]Shuriken[/gold].",
-  "NINJA_SLAYER_POWER_SHURIKEN_AIM_POWER.smartDescription": "Subit [blue]50%[/blue] de dégâts supplémentaires des [gold]Shuriken[/gold] et est ciblé en priorité par les [gold]Shuriken[/gold].\nDure [blue]{Amount}[/blue] tours."
+  "NINJA_SLAYER_POWER_SHURIKEN_AIM_POWER.smartDescription": "Subit [blue]50%[/blue] de dégâts supplémentaires des [gold]Shuriken[/gold] et est ciblé en priorité par les [gold]Shuriken[/gold].\nDure [blue]{Amount}[/blue] tours.",
+  "NINJA_SLAYER_POWER_HELL_TORNADO_POWER.smartDescription": "Au début de votre prochain tour, [gold]activez[/gold] TOUS vos [gold]Shuriken[/gold] {Amount} fois."
 }

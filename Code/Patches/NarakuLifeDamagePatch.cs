@@ -31,12 +31,12 @@ public sealed class NarakuLifeDamagePatch : IPatchMethod
         "GetDamageResults",
         [
             typeof(IRunState), typeof(ICombatState), typeof(Creature), typeof(decimal),
-            typeof(ValueProp), typeof(Creature), typeof(CardModel), typeof(CardPlay)
+            typeof(ValueProp), typeof(Creature), typeof(CardModel), typeof(DamagePreviewTiming)
         ]) ?? throw new MissingMethodException(typeof(CreatureCmd).FullName, "GetDamageResults");
 
-    private static readonly Func<IRunState, ICombatState?, Creature, decimal, ValueProp, Creature?, CardModel?, CardPlay?, DamageResults>
+    private static readonly Func<IRunState, ICombatState?, Creature, decimal, ValueProp, Creature?, CardModel?, DamagePreviewTiming, DamageResults>
         InvokeGetDamageResults = GetDamageResultsMethod
-            .CreateDelegate<Func<IRunState, ICombatState?, Creature, decimal, ValueProp, Creature?, CardModel?, CardPlay?, DamageResults>>();
+            .CreateDelegate<Func<IRunState, ICombatState?, Creature, decimal, ValueProp, Creature?, CardModel?, DamagePreviewTiming, DamageResults>>();
 #endif
 
     public static ModPatchTarget[] GetTargets()
@@ -63,7 +63,7 @@ public sealed class NarakuLifeDamagePatch : IPatchMethod
             new(typeof(CreatureCmd), "GetDamageResults",
             [
                 typeof(IRunState), typeof(ICombatState), typeof(Creature), typeof(decimal),
-                typeof(ValueProp), typeof(Creature), typeof(CardModel), typeof(CardPlay)
+                typeof(ValueProp), typeof(Creature), typeof(CardModel), typeof(DamagePreviewTiming)
             ])
         ];
 #else
@@ -89,9 +89,13 @@ public sealed class NarakuLifeDamagePatch : IPatchMethod
         }
 
         MethodInfo enterScope = AccessTools.Method(typeof(NarakuLifeDamagePatch), nameof(GetDamageResultsInDamageCommand));
-        var scopeReport = rewriter.ReplaceEach("Naraku real damage command scope",
-            (code, index) => code[index].Calls(GetDamageResultsMethod), (_, _) => [HarmonyIl.Call(enterScope)]);
-        return rewriter.InstructionsChecked(scopeReport, 1);
+        // The host calculates damage for hit VFX, then again after BeforeDamageReceived.
+        // Only the calculation before ApplyDamageResults may spend temporary HP.
+        int calculation = 0;
+        var scopeReport = rewriter.ReplaceEach("Naraku committed damage calculation",
+            (code, index) => code[index].Calls(GetDamageResultsMethod),
+            (code, index) => ++calculation == 2 ? [HarmonyIl.Call(enterScope)] : [code[index]]);
+        return rewriter.InstructionsChecked(scopeReport, 2);
     }
 
     private static DamageResults GetDamageResultsInDamageCommand(
@@ -102,12 +106,12 @@ public sealed class NarakuLifeDamagePatch : IPatchMethod
         ValueProp props,
         Creature? dealer,
         CardModel? cardSource,
-        CardPlay? cardPlay)
+        DamagePreviewTiming timing)
     {
         _damageCommandDepth++;
         try
         {
-            return InvokeGetDamageResults(runState, combatState, target, damage, props, dealer, cardSource, cardPlay);
+            return InvokeGetDamageResults(runState, combatState, target, damage, props, dealer, cardSource, timing);
         }
         finally
         {
@@ -127,7 +131,11 @@ public sealed class NarakuLifeDamagePatch : IPatchMethod
 #endif
 
     private static decimal AbsorbBeforeHpLoss(IRunState runState, ICombatState? combatState, Creature target,
-        decimal amount, ValueProp props, Creature? dealer, CardModel? cardSource, HpLossHookPhase phases,
+        decimal amount, ValueProp props, Creature? dealer, CardModel? cardSource,
+#if NINJASLAYER_CHANNEL_PREVIEW
+        DamagePreviewTiming timing,
+#endif
+        HpLossHookPhase phases,
         out IEnumerable<AbstractModel> modifiers)
     {
         // Only real damage commands spend temporary HP. Read-only hook queries,
@@ -138,6 +146,10 @@ public sealed class NarakuLifeDamagePatch : IPatchMethod
 #endif
             phases.HasFlag(HpLossHookPhase.BeforeOsty) && target.GetPower<NarakuLifePower>() is { } life)
             amount = life.AbsorbDamage(amount);
-        return Hook.ModifyHpLost(runState, combatState, target, amount, props, dealer, cardSource, phases, out modifiers);
+        return Hook.ModifyHpLost(runState, combatState, target, amount, props, dealer, cardSource,
+#if NINJASLAYER_CHANNEL_PREVIEW
+            timing,
+#endif
+            phases, out modifiers);
     }
 }

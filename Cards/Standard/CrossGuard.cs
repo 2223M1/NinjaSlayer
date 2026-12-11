@@ -11,7 +11,7 @@ namespace NinjaSlayer.Cards.Standard;
 public sealed class CrossGuard : NinjaSlayerCommonCard
 {
     public override bool GainsBlock => true;
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new BlockVar(6, ValueProp.Move)];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new BlockVar(5, ValueProp.Move)];
     protected override IEnumerable<IHoverTip> AdditionalHoverTips =>
         [HoverTipFactory.FromPower<CrossGuardPower>()];
 

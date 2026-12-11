@@ -260,8 +260,8 @@ public partial class OrbContractRunner
                 RunManager.Instance.ActionQueueSynchronizer.RequestEnqueue(new PlayCardAction(kindle, null));
             await WaitNetwork(() => completed >= expected, "Glam Kindle owner " + caster.NetId);
             Require(kindle.Pile?.Type == PileType.Discard && PileType.Hand.GetPile(caster).Cards.Count == (upgraded ? 6 : 4)
-                && PileType.Discard.GetPile(caster).Cards.OfType<BlackFlame>().Count() == 2
-                && !PileType.Draw.GetPile(caster).Cards.Concat(PileType.Hand.GetPile(caster).Cards).OfType<BlackFlame>().Any(),
+                && PileType.Draw.GetPile(caster).Cards.Concat(PileType.Hand.GetPile(caster).Cards).OfType<BlackFlame>().Count() == 2
+                && !PileType.Discard.GetPile(caster).Cards.OfType<BlackFlame>().Any(),
                 "Glam Kindle repeated draws or generated card owner differ between peers.");
             expected++;
             if (teammate.NetId == _network.NetId)
@@ -494,7 +494,7 @@ public partial class OrbContractRunner
             foreach (CardModel card in new CardModel[]
             {
                 combat.State.CreateCard<StarlessNight>(player),
-                combat.State.CreateCard<Moonsault>(player)
+                combat.State.CreateCard<SpiralJump>(player)
             })
             {
                 await CardPileCmd.Add(card, PileType.Hand);
@@ -591,12 +591,17 @@ public partial class OrbContractRunner
         }
         foreach (Player player in run.Players)
         {
-            var bamboo = player.Relics.OfType<BioBambooSplintRelic>().Single();
+            var bioIngot = player.Relics.OfType<BioBambooSplintRelic>().Single();
+            var fragment = player.Relics.OfType<BeppinShardRelic>().Single();
+            await bioIngot.AfterSideTurnStart(player.Creature.Side, [player.Creature], combat.State);
+            Require(player.Creature.GetPowerAmount<RegenPower>() == 3, "Networked Bio-Ingot did not grant 3 Regen to its owner.");
+            await fragment.BeforeCombatStart();
             for (int index = 0; index < 2; index++)
             {
                 var card = combat.State.CreateCard<StrikeIronclad>(player);
                 await CardPileCmd.Add(card, PileType.Hand);
                 await PlayerCmd.SetEnergy(10, player);
+                int hpBefore = combat.Enemy.CurrentHp;
                 int before = completed;
                 string fixture = $"bamboo-{player.NetId}-{index}";
                 System.IO.File.WriteAllText(Path.Combine(directory, $"{role}.{fixture}"), "ready");
@@ -604,24 +609,11 @@ public partial class OrbContractRunner
                     && System.IO.File.Exists(Path.Combine(directory, $"client.{fixture}")), "both relic fixtures");
                 if (player.NetId == _network.NetId)
                     RunManager.Instance.ActionQueueSynchronizer.RequestEnqueue(new PlayCardAction(card, combat.Enemy));
-                await WaitNetwork(() => completed > before, "native Bamboo attack");
-                Require(bamboo.DisplayAmount == (index == 0 ? 1 : 0), "Networked Bamboo counter differs.");
+                await WaitNetwork(() => completed > before, "native Beppin attack");
+                Require(combat.Enemy.CurrentHp == hpBefore - (index == 0 ? 12 : 6),
+                    "Networked Beppin Shard must add one hit only to the owner's first Attack.");
                 await FinishFixture($"bamboo-{player.NetId}-{index}");
             }
-            Require(player.Creature.GetPowerAmount<PlatingPower>() == 1, "Networked Bamboo did not grant Plating to its owner.");
-            Player other = run.Players.Single(candidate => candidate != player);
-            decimal otherKarate = other.Creature.GetPowerAmount<KaratePower>();
-            decimal karate = player.Creature.GetPowerAmount<KaratePower>();
-            await PowerCmd.Apply<NarakuLifePower>(Choice, player.Creature, 20, player.Creature, null);
-            await CreatureCmd.Damage(Choice, player.Creature, 1, ValueProp.Unpowered | ValueProp.Unblockable, player.Creature);
-            await CreatureCmd.Damage(Choice, player.Creature, 1, ValueProp.Unpowered | ValueProp.Unblockable, player.Creature);
-            Require(player.Creature.GetPowerAmount<KaratePower>() == karate,
-                "Networked temporary HP loss must not trigger Fragment.");
-            await PowerCmd.Remove<NarakuLifePower>(player.Creature);
-            await CreatureCmd.Damage(Choice, player.Creature, 1, ValueProp.Unpowered | ValueProp.Unblockable, player.Creature);
-            Require(player.Creature.GetPowerAmount<KaratePower>() == karate + 7
-                && other.Creature.GetPowerAmount<KaratePower>() == otherKarate,
-                "Networked Fragment repeated or crossed player ownership.");
         }
         combat.Enemy.SetMaxHpInternal(100000);
         combat.Enemy.SetCurrentHpInternal(100000);

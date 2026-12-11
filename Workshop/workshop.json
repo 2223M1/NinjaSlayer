@@ -2,7 +2,7 @@
   "title": "忍者杀手 Ninja Slayer",
   "description": "[h1]Domo. Ninja Slayer desu.[/h1]\r\n\r\n[h2]Something wrong?[/h2]\r\nPress [b]F2[/b] in game to report bugs or send suggestions.\r\nWant to see what cards everyone is picking and where their runs end? [url=https://2223m1.github.io/NinjaSlayer/?lang=eng]Ninja Slayer Intel[/url]\r\n\r\nDiscord Community：https://discord.gg/eHuQqjrAyf\r\nPatreon：https://www.patreon.com/cw/bobbizerri\r\n\r\n[i]Unofficial fan-made Mod.[/i]",
   "visibility": "public",
-  "changeNote": "支持正式版 0.111.1 和预览版 0.114.0，结束对 0.113.1 的支持；更新 RitsuLib 依赖至 0.6.16。\n移除奈落生命说明开头的“临时生命”字样。",
+  "changeNote": "支持正式版 0.111.1 和预览版 0.115.0，结束对 0.114.0 的支持；更新 RitsuLib 依赖至 0.6.18。\n新增南希的先古遗物：碳纤维键盘、数据套盒、德林杰手枪和LAN缆线，并调整她的三组奖励池。\n新增角色遗物：竹茶筅、精钢钩爪、赤黑护手和风林火山挂轴。\n新增有机抹茶（茶道呼吸3）和忍法烟玉（1层回避）；ZBR注射器改为获得8层空手道。\n坐禅饮料改为1→0费，消耗手牌后抽至满手，移除预见和跳过状态牌的效果。\n破势一击改为0费，造成10→14点伤害，将1张占线加入弃牌堆；移除标靶。\n投石器摔改为2费，造成13→14点伤害，抽1→2张牌；每消耗1张自己的茶道，此牌在下次打出前少耗1点能量。\n交叉防御的格挡由6→9降至5→8。\n炎甲改为获得11→14点奈落生命，不再获得格挡，黑炎改入弃牌堆。\n聚气改为1→0费，将弃牌堆中的2张牌变化为茶道。\n地狱龙卷保留翱翔，移除立即翻倍手里剑，改为在下回合开始时激发所有手里剑2次。\n燃火生成的黑炎改为随机放入抽牌堆。\n月面宙反重做为1费，丢弃2→3张牌，再从原有弃牌堆取回2→3张牌；移除保留和手里剑效果。\n调息的格挡由7→10降至6→9。\n别嫔残刃改为每场战斗打出的第一张攻击牌额外命中1次。\n生化锭改为每场战斗开始时获得3层再生。\n赛博墨镜改为在每场战斗首回合从抽牌堆选1张牌入手，本回合少耗1点能量。\n忍具袋改为商店遗物。\n记者证随机升级的牌由3张减至2张。\n沢渡事件的问号战斗触发范围扩大到弱敌和强敌，并调整出率；决斗胜利只获得生化锭。\n修正黑暗忍者转身与鞠躬的朝向。\n更新南希立绘和多项遗物、能力、药水图标，整理16种语言的文案。",
   "tags": [
     "Characters",
     "English",

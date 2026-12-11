@@ -32,17 +32,21 @@ public sealed class NancyLee : ModAncientEventTemplate
 
     private IReadOnlyList<EventOption> Pool1 => [
         CreateModRelicOption<IrcTerminalRelic>(),
-        CreateModRelicOption<MotherUNIXAccessKeyRelic>()
+        CreateModRelicOption<MotherUNIXAccessKeyRelic>(),
+        CreateModRelicOption<CarbonKeyboardRelic>()
     ];
 
     private IReadOnlyList<EventOption> Pool2 => [
+        CreateModRelicOption<DataCassetteRelic>(),
         CreateModRelicOption<NSTVPressPassRelic>(),
-        CreateModRelicOption<NancysElectronicSunglassesRelic>()
+        CreateModRelicOption<ZazenDrinkBandolierRelic>()
     ];
 
     private IReadOnlyList<EventOption> Pool3 => [
+        CreateModRelicOption<NancysElectronicSunglassesRelic>(),
         CreateModRelicOption<AdhesiveEMPMineRelic>(),
-        CreateModRelicOption<ZazenDrinkBandolierRelic>()
+        CreateModRelicOption<DerringerRelic>(),
+        CreateModRelicOption<LanCableRelic>()
     ];
 
     public override IEnumerable<EventOption> AllPossibleOptions => [.. Pool1, .. Pool2, .. Pool3];

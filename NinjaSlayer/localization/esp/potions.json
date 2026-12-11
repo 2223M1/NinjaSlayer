@@ -1,5 +1,11 @@
 {
-  "NINJA_SLAYER_POTION_ZBR_AMPOULE_POTION.title": "Ampolla ZBR",
-  "NINJA_SLAYER_POTION_ZBR_AMPOULE_POTION.description": "Obtienes {NarakuLife:diff()} de [gold]vida de Naraku[/gold].",
-  "NINJA_SLAYER_POTION_ZBR_AMPOULE_POTION.flavor": "Una peligrosa inyección de emergencia."
+  "NINJA_SLAYER_POTION_ORGANIC_MATCHA_POTION.title": "Matcha orgánico",
+  "NINJA_SLAYER_POTION_ORGANIC_MATCHA_POTION.description": "[gold]Respiración Chado[/gold] [blue]{Breath}[/blue].",
+  "NINJA_SLAYER_POTION_ORGANIC_MATCHA_POTION.flavor": "Un té amargo y nítido que despeja la niebla de las neuronas.",
+  "NINJA_SLAYER_POTION_ZBR_AMPOULE_POTION.title": "Jeringa ZBR",
+  "NINJA_SLAYER_POTION_ZBR_AMPOULE_POTION.description": "Obtienes [blue]{Karate}[/blue] de [gold]Karate[/gold].",
+  "NINJA_SLAYER_POTION_ZBR_AMPOULE_POTION.flavor": "El dolor y el miedo se evaporan al instante; solo queda puro impulso destructor.",
+  "NINJA_SLAYER_POTION_NINPOU_SMOKE_BOMB_POTION.title": "Bomba de humo Ninpou",
+  "NINJA_SLAYER_POTION_NINPOU_SMOKE_BOMB_POTION.description": "Obtienes [blue]{Evasion}[/blue] de [gold]evasión[/gold].",
+  "NINJA_SLAYER_POTION_NINPOU_SMOKE_BOMB_POTION.flavor": "Al estallar el humo blanco, la silueta rojinegra escapa del punto ciego."
 }

@@ -1,5 +1,11 @@
 {
-  "NINJA_SLAYER_POTION_ZBR_AMPOULE_POTION.title": "Ампула ZBR",
-  "NINJA_SLAYER_POTION_ZBR_AMPOULE_POTION.description": "Дает {NarakuLife:diff()} [gold]жизни Нараку[/gold].",
-  "NINJA_SLAYER_POTION_ZBR_AMPOULE_POTION.flavor": "Опасная инъекция на крайний случай."
+  "NINJA_SLAYER_POTION_ORGANIC_MATCHA_POTION.title": "Органический маття",
+  "NINJA_SLAYER_POTION_ORGANIC_MATCHA_POTION.description": "[gold]Дыхание Тядо[/gold] [blue]{Breath}[/blue].",
+  "NINJA_SLAYER_POTION_ORGANIC_MATCHA_POTION.flavor": "Горький зелёный чай, мгновенно проясняющий затуманенные нейроны.",
+  "NINJA_SLAYER_POTION_ZBR_AMPOULE_POTION.title": "Шприц ZBR",
+  "NINJA_SLAYER_POTION_ZBR_AMPOULE_POTION.description": "Дает [blue]{Karate}[/blue] [gold]карате[/gold].",
+  "NINJA_SLAYER_POTION_ZBR_AMPOULE_POTION.flavor": "Боль и страх мгновенно испаряются — остаётся лишь чистая жажда разрушения.",
+  "NINJA_SLAYER_POTION_NINPOU_SMOKE_BOMB_POTION.title": "Дымовая шашка нинпо",
+  "NINJA_SLAYER_POTION_NINPOU_SMOKE_BOMB_POTION.description": "Дает [blue]{Evasion}[/blue] [gold]уклонения[/gold].",
+  "NINJA_SLAYER_POTION_NINPOU_SMOKE_BOMB_POTION.flavor": "В клубах белого дыма красно-чёрная тень ускользает из мёртвой зоны."
 }

@@ -43,15 +43,16 @@ public partial class OrbContractRunner
             }
 
             Require(!rooms.events.Any(e => e is TheMovingJungleEvent), "Sawatari entered the ordinary event queue.");
-            if (run.Act.PullNextEncounter(RoomType.Monster).IsWeak)
-                Require(Chance(full) == 0f, "Sawatari replaced a weak opening encounter.");
-            while (run.Act.PullNextEncounter(RoomType.Monster).IsWeak)
-                run.Act.MarkRoomVisited(RoomType.Monster);
             EventModel[] available = rooms.events.Where(e => e.IsAllowed(run)).ToArray();
             EventModel shared = available.First(e => ModelDb.AllSharedEvents.Contains(e));
-            int eventCount = available.Length + 1;
+            int eventCount = available.Length;
+            if (run.Act.PullNextEncounter(RoomType.Monster).IsWeak)
+                Require(Math.Abs(Chance(full) * 0.1f - 0.85f / eventCount) < 0.00001f,
+                    "Sawatari must remain eligible on weak opening unknown-monster rooms at ordinary-event odds.");
+            while (run.Act.PullNextEncounter(RoomType.Monster).IsWeak)
+                run.Act.MarkRoomVisited(RoomType.Monster);
             Require(Math.Abs(Chance(full) * 0.1f - 0.85f / eventCount) < 0.00001f,
-                "Sawatari's ordinary-event share must include eligible shared events in the generated pool.");
+                "Sawatari's ordinary-event share must match one event in the generated pool.");
             Require(Math.Abs(Chance(new HashSet<RoomType> { RoomType.Monster, RoomType.Event }) * 0.1f
                     - 0.9f / eventCount) < 0.00001f,
                 "Blacklisted treasure/shop odds must remain in the host's event probability.");
@@ -68,7 +69,7 @@ public partial class OrbContractRunner
             run.AddVisitedEvent(ModelDb.Event<TheMovingJungleEvent>());
             Require(Chance(full) == 0f, "Sawatari repeated after a previous visit.");
         }
-        GD.Print("PASS Sawatari rate uses the generated full event pool, shared/unlocked/visited eligibility and host room restrictions.");
+        GD.Print("PASS Sawatari routes from all normal unknown-monster rooms at exact ordinary-event odds without occupying RoomSet.events.");
     }
 
     private static async Task VerifySushiEnchantment()

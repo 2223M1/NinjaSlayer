@@ -1,5 +1,11 @@
 {
-  "NINJA_SLAYER_POTION_ZBR_AMPOULE_POTION.title": "Ampul ZBR",
-  "NINJA_SLAYER_POTION_ZBR_AMPOULE_POTION.description": "Dapatkan {NarakuLife:diff()} [gold]Nyawa Naraku[/gold].",
-  "NINJA_SLAYER_POTION_ZBR_AMPOULE_POTION.flavor": "Suntikan darurat yang berbahaya."
+  "NINJA_SLAYER_POTION_ORGANIC_MATCHA_POTION.title": "Matcha Organik",
+  "NINJA_SLAYER_POTION_ORGANIC_MATCHA_POTION.description": "[gold]Pernapasan Chado[/gold] [blue]{Breath}[/blue].",
+  "NINJA_SLAYER_POTION_ORGANIC_MATCHA_POTION.flavor": "Teh hijau pahit yang menjernihkan kabut di dalam neuron.",
+  "NINJA_SLAYER_POTION_ZBR_AMPOULE_POTION.title": "Suntikan ZBR",
+  "NINJA_SLAYER_POTION_ZBR_AMPOULE_POTION.description": "Dapatkan [blue]{Karate}[/blue] [gold]Karate[/gold].",
+  "NINJA_SLAYER_POTION_ZBR_AMPOULE_POTION.flavor": "Rasa sakit dan takut lenyap seketika, menyisakan dorongan penghancur murni.",
+  "NINJA_SLAYER_POTION_NINPOU_SMOKE_BOMB_POTION.title": "Bom Asap Ninpou",
+  "NINJA_SLAYER_POTION_NINPOU_SMOKE_BOMB_POTION.description": "Dapatkan [blue]{Evasion}[/blue] [gold]Elakan[/gold].",
+  "NINJA_SLAYER_POTION_NINPOU_SMOKE_BOMB_POTION.flavor": "Saat asap putih meledak, bayangan merah-hitam meloloskan diri dari titik buta."
 }

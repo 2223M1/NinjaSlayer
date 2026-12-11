@@ -1,5 +1,11 @@
 {
-  "NINJA_SLAYER_POTION_ZBR_AMPOULE_POTION.title": "强心剂安瓿",
-  "NINJA_SLAYER_POTION_ZBR_AMPOULE_POTION.description": "获得{NarakuLife:diff()}层[gold]奈落生命[/gold]。",
-  "NINJA_SLAYER_POTION_ZBR_AMPOULE_POTION.flavor": "危险的应急注射。"
+  "NINJA_SLAYER_POTION_ORGANIC_MATCHA_POTION.title": "有机抹茶",
+  "NINJA_SLAYER_POTION_ORGANIC_MATCHA_POTION.description": "[gold]茶道呼吸[/gold][blue]{Breath}[/blue]。",
+  "NINJA_SLAYER_POTION_ORGANIC_MATCHA_POTION.flavor": "苦涩却澄澈的一服茶汤，足以驱散神经元深处的阴霾。",
+  "NINJA_SLAYER_POTION_ZBR_AMPOULE_POTION.title": "ZBR注射器",
+  "NINJA_SLAYER_POTION_ZBR_AMPOULE_POTION.description": "获得[blue]{Karate}[/blue]层[gold]空手道[/gold]。",
+  "NINJA_SLAYER_POTION_ZBR_AMPOULE_POTION.flavor": "痛觉与恐惧瞬间蒸发，只余纯粹的破坏冲动。",
+  "NINJA_SLAYER_POTION_NINPOU_SMOKE_BOMB_POTION.title": "忍法烟玉",
+  "NINJA_SLAYER_POTION_NINPOU_SMOKE_BOMB_POTION.description": "获得[blue]{Evasion}[/blue]层[gold]回避[/gold]。",
+  "NINJA_SLAYER_POTION_NINPOU_SMOKE_BOMB_POTION.flavor": "白烟炸裂的瞬间，赤黑身影已从死角脱出。"
 }

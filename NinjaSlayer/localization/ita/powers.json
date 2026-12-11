@@ -53,7 +53,7 @@
   "NINJA_SLAYER_POWER_DEVOUR_FLAME_POWER.title": "Divorare le fiamme",
   "NINJA_SLAYER_POWER_DEVOUR_FLAME_POWER.description": "Ogni volta che [gold]esaurisci[/gold] una carta, ottieni {Amount} di [gold]Vita di Naraku[/gold].",
   "NINJA_SLAYER_POWER_HELL_TORNADO_POWER.title": "Tornado infernale",
-  "NINJA_SLAYER_POWER_HELL_TORNADO_POWER.description": "All'inizio del tuo prossimo turno, lancia TUTTI i tuoi [gold]Shuriken[/gold] e perdi TUTTE le cariche.",
+  "NINJA_SLAYER_POWER_HELL_TORNADO_POWER.description": "All'inizio del tuo prossimo turno, [gold]evoca[/gold] TUTTI i tuoi [gold]Shuriken[/gold].",
   "NINJA_SLAYER_POWER_SIP_POWER.title": "Sorsata",
   "NINJA_SLAYER_POWER_SIP_POWER.description": "All’inizio {Amount:plural:del tuo prossimo turno|dei tuoi prossimi {} turni}, [gold]Respirazione Chado[/gold] 1.",
   "NINJA_SLAYER_POWER_SIP_POWER.smartDescription": "All’inizio {Amount:plural:del tuo prossimo turno|dei tuoi prossimi {} turni}, [gold]Respirazione Chado[/gold] 1.",
@@ -95,5 +95,6 @@
   "NINJA_SLAYER_POWER_STRETCH_POWER.smartDescription": "La prossima volta che ottieni [gold]Blocco[/gold] da una carta, ottieni [blue]{Amount}[/blue] di [gold]Blocco[/gold] extra.",
   "NINJA_SLAYER_POWER_SHURIKEN_AIM_POWER.title": "Bersaglio degli shuriken",
   "NINJA_SLAYER_POWER_SHURIKEN_AIM_POWER.description": "Subisce il [blue]50%[/blue] di danni in più dagli [gold]Shuriken[/gold] ed è il loro bersaglio prioritario.",
-  "NINJA_SLAYER_POWER_SHURIKEN_AIM_POWER.smartDescription": "Subisce il [blue]50%[/blue] di danni in più dagli [gold]Shuriken[/gold] ed è il loro bersaglio prioritario.\nDura [blue]{Amount}[/blue] turni."
+  "NINJA_SLAYER_POWER_SHURIKEN_AIM_POWER.smartDescription": "Subisce il [blue]50%[/blue] di danni in più dagli [gold]Shuriken[/gold] ed è il loro bersaglio prioritario.\nDura [blue]{Amount}[/blue] turni.",
+  "NINJA_SLAYER_POWER_HELL_TORNADO_POWER.smartDescription": "All'inizio del tuo prossimo turno, [gold]evoca[/gold] TUTTI i tuoi [gold]Shuriken[/gold] {Amount} {Amount:plural:volta|volte}."
 }

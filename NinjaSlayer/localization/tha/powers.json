@@ -53,7 +53,7 @@
   "NINJA_SLAYER_POWER_DEVOUR_FLAME_POWER.title": "กลืนเปลวไฟ",
   "NINJA_SLAYER_POWER_DEVOUR_FLAME_POWER.description": "ทุกครั้งที่คุณ[gold]เผา[/gold]การ์ด ได้รับ {Amount} [gold]พลังชีวิตนาราคุ[/gold]",
   "NINJA_SLAYER_POWER_HELL_TORNADO_POWER.title": "ทอร์นาโดนรก",
-  "NINJA_SLAYER_POWER_HELL_TORNADO_POWER.description": "เมื่อเริ่มเทิร์นถัดไป ยิง[gold]ชุริเค็น[/gold]ทั้งหมดและเสียชั้นทั้งหมด",
+  "NINJA_SLAYER_POWER_HELL_TORNADO_POWER.description": "เมื่อเริ่มเทิร์นถัดไป [gold]ปล่อยพลัง[/gold][gold]ชุริเค็น[/gold]ทั้งหมด",
   "NINJA_SLAYER_POWER_SIP_POWER.title": "จิบ",
   "NINJA_SLAYER_POWER_SIP_POWER.description": "เมื่อเริ่ม {Amount} เทิร์นถัดไป [gold]การหายใจชาโด[/gold] 1",
   "NINJA_SLAYER_POWER_SIP_POWER.smartDescription": "เมื่อเริ่ม {Amount} เทิร์นถัดไป [gold]การหายใจชาโด[/gold] 1",
@@ -95,5 +95,6 @@
   "NINJA_SLAYER_POWER_STRETCH_POWER.smartDescription": "ครั้งถัดไปที่คุณได้รับ[gold]บล็อก[/gold] จะได้รับ[gold]บล็อก[/gold]เพิ่ม [blue]{Amount}[/blue]",
   "NINJA_SLAYER_POWER_SHURIKEN_AIM_POWER.title": "เป้าชุริเค็น",
   "NINJA_SLAYER_POWER_SHURIKEN_AIM_POWER.description": "ได้รับความเสียหายจาก[gold]ชุริเค็น[/gold]เพิ่มขึ้น [blue]50%[/blue] และเป็นเป้าหมายแรกของ[gold]ชุริเค็น[/gold]",
-  "NINJA_SLAYER_POWER_SHURIKEN_AIM_POWER.smartDescription": "ได้รับความเสียหายจาก[gold]ชุริเค็น[/gold]เพิ่มขึ้น [blue]50%[/blue] และเป็นเป้าหมายแรกของ[gold]ชุริเค็น[/gold]\nคงอยู่ [blue]{Amount}[/blue] เทิร์น"
+  "NINJA_SLAYER_POWER_SHURIKEN_AIM_POWER.smartDescription": "ได้รับความเสียหายจาก[gold]ชุริเค็น[/gold]เพิ่มขึ้น [blue]50%[/blue] และเป็นเป้าหมายแรกของ[gold]ชุริเค็น[/gold]\nคงอยู่ [blue]{Amount}[/blue] เทิร์น",
+  "NINJA_SLAYER_POWER_HELL_TORNADO_POWER.smartDescription": "เมื่อเริ่มเทิร์นถัดไป [gold]ปล่อยพลัง[/gold][gold]ชุริเค็น[/gold]ทั้งหมด {Amount} ครั้ง"
 }

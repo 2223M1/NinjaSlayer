@@ -1,6 +1,7 @@
 using Godot;
 using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.Nodes.Combat;
+using NinjaSlayer.Code.Combat;
 using NinjaSlayer.Code.Nodes;
 using NinjaSlayer.Monsters;
 
@@ -45,11 +46,12 @@ internal sealed class GreetingBow : IDisposable
             _baseline = _anchor.Transform;
             _pivot = _anchor.GetParent<CanvasItem>().GetGlobalTransform().AffineInverse()
                 * node.Visuals.VfxSpawnPosition.GlobalPosition;
-            bool left = creature.Monster is ForestSawatariMonster
-                ? !((Sprite2D)node.Body).FlipH : node.Body.Transform.Determinant() < 0f;
+            bool authoredLeft = creature.Monster is ForestSawatariMonster or DarkNinjaMonster;
+            bool flipH = authoredLeft && ((Sprite2D)node.Body).FlipH;
+            bool mirrored = node.Body.Transform.Determinant() < 0f;
             // This rotation is applied to the anchor, outside the mirrored body.
             // In Godot's downward Y axis, a negative angle leans the head left.
-            _facing = left ? -1f : 1f;
+            _facing = FacingScaleMath.BowFacingSign(authoredLeft, flipH, mirrored);
         }
         _generation = NinjaSlayerRapidAnimationCoordinator.RegisterReturnTail(creature, null, Dispose);
     }

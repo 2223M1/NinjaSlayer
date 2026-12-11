@@ -46,7 +46,13 @@ internal static class FirstVictoryFeedback
             || !RunManager.Instance.ShouldSave) return;
         // OnEnded has already saved native progress. Only 0 -> 1 standard wins qualifies;
         // a veteran's next victory is >= 2 and never schedules this invitation.
-        if (SaveManager.Instance.Progress.GetStatsForCharacter(ModelDb.Character<NinjaSlayerCharacter>().Id)?.TotalWins != 1
+        var stats = SaveManager.Instance.Progress.GetStatsForCharacter(ModelDb.Character<NinjaSlayerCharacter>().Id);
+#if NINJASLAYER_CHANNEL_PREVIEW
+        int? standardWins = stats == null ? null : stats.StandardStats.TotalWins + stats.StandardStatsMultiplayer.TotalWins;
+#else
+        int? standardWins = stats?.TotalWins;
+#endif
+        if (standardWins != 1
             || ModDataStore.For(NinjaSlayerIds.ModId).Get<FirstVictoryFeedbackData>(DataKey).Shown) return;
         _pendingRun = RunManager.Instance.DebugOnlyGetState()
             ?? throw new InvalidOperationException("Victory was published without an active run.");

@@ -37,7 +37,11 @@ public partial class OrbContractRunner
             if (buffer) await PowerCmd.Apply<BufferPower>(Choice, player, 1, player, null);
             await CreatureCmd.GainBlock(player, 5, ValueProp.Unpowered, null);
             _ = Hook.ModifyHpLost(combat.Player.RunState, combat.State, player, 15,
-                ValueProp.Unpowered, combat.Enemy, null, HpLossHookPhase.All, out _);
+                ValueProp.Unpowered, combat.Enemy, null,
+#if NINJASLAYER_CHANNEL_PREVIEW
+                MegaCrit.Sts2.Core.Entities.Creatures.DamagePreviewTiming.Immediate,
+#endif
+                HpLossHookPhase.All, out _);
             Require(player.GetPowerAmount<NarakuLifePower>() == 20, "Damage previews must not spend Naraku Life.");
             await CreatureCmd.Damage(Choice, player, 20, ValueProp.Unpowered, combat.Enemy);
             Require(player.CurrentHp == 10 && player.GetPowerAmount<NarakuLifePower>() == 5,
@@ -62,9 +66,10 @@ public partial class OrbContractRunner
             await PowerCmd.Apply<StarlessNightPower>(Choice, combat.Player.Creature, 1, combat.Player.Creature, null);
             await AddStock(combat.Player, 1);
             await AddStock(combat.Player, 2);
-            await CardCmd.AutoPlay(Choice, AddCard<Moonsault>(combat, upgraded: upgraded), null);
+            var tornado = await PowerCmd.Apply<HellTornadoPower>(Choice, combat.Player.Creature, 2, combat.Player.Creature, null);
+            await tornado!.AfterAutoPrePlayPhaseEnteredEarly(Choice, combat.Player);
             Require(combat.Stock == 0 && combat.Tokens == 2 && combat.Player.Creature.Block == 0 && combat.Enemy.CurrentHp == 952,
-                "Oyeah Throw Sword must grant no block and consume the old stock without replenishing it.");
+                "Doubled consumed volley must grant no block and consume the old stock without replenishing it.");
             var token = PileType.Hand.GetPile(combat.Player).Cards.OfType<StrongShuriken>().First();
             Require(token.Keywords.SetEquals([CardKeyword.Retain, CardKeyword.Exhaust]),
                 "Generated Strong Shuriken must retain natively and exhaust when played.");
@@ -110,7 +115,8 @@ public partial class OrbContractRunner
             for (int index = 0; index < CardPile.MaxCardsInHand; index++) AddCard<DefendIronclad>(combat);
             await PowerCmd.Apply<StarlessNightPower>(Choice, combat.Player.Creature, 1, combat.Player.Creature, null);
             await AddStock(combat.Player, 2);
-            await CardCmd.AutoPlay(Choice, AddCard<Moonsault>(combat, PileType.Discard), null);
+            var tornado = await PowerCmd.Apply<HellTornadoPower>(Choice, combat.Player.Creature, 2, combat.Player.Creature, null);
+            await tornado!.AfterAutoPrePlayPhaseEnteredEarly(Choice, combat.Player);
             Require(combat.Tokens == 1 && combat.Stock == 0 && combat.Enemy.CurrentHp == 976,
                 "A full hand must not lose converted shots or prevent stock replacement.");
             Require(PileType.Discard.GetPile(combat.Player).Cards.OfType<StrongShuriken>().Count() == 1,

@@ -53,7 +53,7 @@
   "NINJA_SLAYER_POWER_DEVOUR_FLAME_POWER.title": "불꽃 삼키기",
   "NINJA_SLAYER_POWER_DEVOUR_FLAME_POWER.description": "카드를 [gold]소멸[/gold]시킬 때마다 [gold]나라쿠 생명[/gold]을 {Amount} 얻습니다.",
   "NINJA_SLAYER_POWER_HELL_TORNADO_POWER.title": "헬 타츠마키",
-  "NINJA_SLAYER_POWER_HELL_TORNADO_POWER.description": "내 다음 턴 시작 시, 모든 [gold]슈리켄[/gold]을 발사하고 모든 중첩을 잃습니다.",
+  "NINJA_SLAYER_POWER_HELL_TORNADO_POWER.description": "내 다음 턴 시작 시 모든 [gold]슈리켄[/gold]을 [gold]발현[/gold]합니다.",
   "NINJA_SLAYER_POWER_SIP_POWER.title": "한 모금",
   "NINJA_SLAYER_POWER_SIP_POWER.description": "다음 {Amount}턴 동안 내 턴 시작 시, [gold]차도 호흡[/gold] 1.",
   "NINJA_SLAYER_POWER_SIP_POWER.smartDescription": "다음 {Amount}턴 동안 내 턴 시작 시, [gold]차도 호흡[/gold] 1.",
@@ -95,5 +95,6 @@
   "NINJA_SLAYER_POWER_STRETCH_POWER.smartDescription": "다음에 카드를 사용해 [gold]방어도[/gold]를 얻을 때, [gold]방어도[/gold]를 [blue]{Amount}[/blue] 추가로 얻습니다.",
   "NINJA_SLAYER_POWER_SHURIKEN_AIM_POWER.title": "수리검 표적",
   "NINJA_SLAYER_POWER_SHURIKEN_AIM_POWER.description": "[gold]수리검[/gold]으로 받는 피해가 [blue]50%[/blue] 증가하고 [gold]수리검[/gold]의 우선 공격 대상이 됩니다.",
-  "NINJA_SLAYER_POWER_SHURIKEN_AIM_POWER.smartDescription": "[gold]수리검[/gold]으로 받는 피해가 [blue]50%[/blue] 증가하고 [gold]수리검[/gold]의 우선 공격 대상이 됩니다.\n[blue]{Amount}[/blue]턴 동안 지속됩니다."
+  "NINJA_SLAYER_POWER_SHURIKEN_AIM_POWER.smartDescription": "[gold]수리검[/gold]으로 받는 피해가 [blue]50%[/blue] 증가하고 [gold]수리검[/gold]의 우선 공격 대상이 됩니다.\n[blue]{Amount}[/blue]턴 동안 지속됩니다.",
+  "NINJA_SLAYER_POWER_HELL_TORNADO_POWER.smartDescription": "내 다음 턴 시작 시 모든 [gold]슈리켄[/gold]을 {Amount}번 [gold]발현[/gold]합니다."
 }

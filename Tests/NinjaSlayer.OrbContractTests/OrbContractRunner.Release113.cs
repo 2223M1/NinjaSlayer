@@ -17,6 +17,14 @@ public partial class OrbContractRunner
 {
     private static async Task VerifyRelease113Cards()
     {
+        if (!_hasPresentationResources)
+        {
+            string localizationRoot = Path.GetFullPath(Path.Combine(ProjectSettings.GlobalizePath("res://"), "../../NinjaSlayer/localization"));
+            string lang = MegaCrit.Sts2.Core.Localization.LocManager.Instance.Language;
+            MegaCrit.Sts2.Core.Localization.LocManager.Instance.GetTable("cards").MergeWith(
+                System.Text.Json.JsonSerializer.Deserialize<Dictionary<string, string>>(
+                    System.IO.File.ReadAllText(Path.Combine(localizationRoot, lang, "cards.json")))!);
+        }
         foreach (bool upgraded in new[] { false, true })
         {
             using var combat = new OrbCombat(ninjaSlayer: true);
@@ -47,13 +55,27 @@ public partial class OrbContractRunner
             Require(combat.Enemy.CurrentHp == 1000 - (upgraded ? 12 : 8) - stock * 8 && combat.Stock == 0,
                 "Spiral Jump must attack before consuming the existing stock once; empty stock is not replenished.");
             var moon = AddCard<Moonsault>(combat, upgraded: upgraded);
-            Require(moon.EnergyCost.GetWithModifiers(CostModifiers.Local) == (upgraded ? 0 : 1) && moon.Keywords.Contains(CardKeyword.Retain),
-                "Moonsault costs one/zero energy and retains in both versions.");
-            if (stock > 0) await AddStock(combat.Player, stock);
-            int hp = combat.Enemy.CurrentHp;
+            Require(moon.EnergyCost.GetWithModifiers(CostModifiers.Local) == 1 && !moon.Keywords.Contains(CardKeyword.Retain),
+                "Moonsault costs one energy and does not retain.");
+            int count = upgraded ? 3 : 2;
+            var handCards = Enumerable.Range(0, count + 1).Select(_ => AddCard<DefendIronclad>(combat)).ToArray();
+            var preDiscard = Enumerable.Range(0, count + 1).Select(_ => AddCard<StrikeIronclad>(combat, PileType.Discard)).ToArray();
+            int selections = 0;
+            using var selector = UseCardSelector(new SelectCards(options =>
+            {
+                if (selections++ == 0)
+                {
+                    Require(handCards.All(options.Contains), "Moonsault first selects hand cards to discard.");
+                    return handCards.Take(count);
+                }
+                Require(preDiscard.All(options.Contains) && !handCards.Any(options.Contains),
+                    "Moonsault must offer only pre-existing discard cards, excluding newly discarded cards.");
+                return preDiscard.Take(count);
+            }));
             await CardCmd.AutoPlay(Choice, moon, null);
-            Require(combat.Enemy.CurrentHp == hp - stock * 16 && combat.Stock == 0,
-                "Moonsault must fire every current layer twice and clear stock without replenishing.");
+            Require(handCards.Take(count).All(c => c.Pile?.Type == PileType.Discard)
+                && preDiscard.Take(count).All(c => c.Pile?.Type == PileType.Hand),
+                "Moonsault must discard 2/3 hand cards and move 2/3 pre-existing discard cards into Hand.");
         }
         foreach (bool upgraded in new[] { false, true })
         foreach (PileType destination in new[] { PileType.Hand, PileType.Draw, PileType.Discard })
@@ -112,6 +134,6 @@ public partial class OrbContractRunner
                 "Full-hand generation retains native overflow and cannot overdraw.");
             other.PlayerCombatState!.AfterCombatEnd();
         }
-        GD.Print("PASS 1.0.13 cards: Spiral eight/twelve and one volley, Moonsault one/zero retained double volley, drawn Status, stacking, owner isolation and full hand.");
+        GD.Print("PASS 1.0.13 cards: Spiral eight/twelve and one volley, Moonsault discard and recovery, drawn Status, stacking, owner isolation and full hand.");
     }
 }

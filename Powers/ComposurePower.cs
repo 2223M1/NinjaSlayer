@@ -11,7 +11,6 @@ namespace NinjaSlayer.Powers;
 
 public sealed class ComposurePower : NinjaSlayerCounterPower
 {
-    public override PowerAssetProfile AssetProfile => NinjaSlayerPowerAssets.Named("DiscardDefensePower");
     public override async Task AfterCardDiscarded(PlayerChoiceContext choiceContext, CardModel card)
     {
         if (card.Owner != Owner.Player) return;

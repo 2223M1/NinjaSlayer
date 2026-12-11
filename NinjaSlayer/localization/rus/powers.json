@@ -53,7 +53,7 @@
   "NINJA_SLAYER_POWER_DEVOUR_FLAME_POWER.title": "Пожрать пламя",
   "NINJA_SLAYER_POWER_DEVOUR_FLAME_POWER.description": "При [gold]истощении[/gold] карты получаете {Amount} [gold]жизни Нараку[/gold].",
   "NINJA_SLAYER_POWER_HELL_TORNADO_POWER.title": "Адское торнадо",
-  "NINJA_SLAYER_POWER_HELL_TORNADO_POWER.description": "В начале следующего хода выпускает ВСЕ [gold]сюрикены[/gold] и теряет ВСЕ заряды.",
+  "NINJA_SLAYER_POWER_HELL_TORNADO_POWER.description": "В начале следующего хода [gold]разряжает[/gold] ВСЕ [gold]сюрикены[/gold].",
   "NINJA_SLAYER_POWER_SIP_POWER.title": "Глоток",
   "NINJA_SLAYER_POWER_SIP_POWER.description": "В начале {Amount:plural(ru):следующего хода|следующих {} ходов|следующих {} ходов}: [gold]дыхание Тядо[/gold] 1.",
   "NINJA_SLAYER_POWER_SIP_POWER.smartDescription": "В начале {Amount:plural(ru):следующего хода|следующих {} ходов|следующих {} ходов}: [gold]дыхание Тядо[/gold] 1.",
@@ -95,5 +95,6 @@
   "NINJA_SLAYER_POWER_STRETCH_POWER.smartDescription": "При следующем получении [gold]защиты[/gold] от карты вы получите на [blue]{Amount}[/blue] [gold]защиты[/gold] больше.",
   "NINJA_SLAYER_POWER_SHURIKEN_AIM_POWER.title": "Мишень для сюрикенов",
   "NINJA_SLAYER_POWER_SHURIKEN_AIM_POWER.description": "Получает на [blue]50%[/blue] больше урона от [gold]сюрикенов[/gold] и становится их приоритетной целью.",
-  "NINJA_SLAYER_POWER_SHURIKEN_AIM_POWER.smartDescription": "Получает на [blue]50%[/blue] больше урона от [gold]сюрикенов[/gold] и становится их приоритетной целью.\nДлится [blue]{Amount}[/blue] хода."
+  "NINJA_SLAYER_POWER_SHURIKEN_AIM_POWER.smartDescription": "Получает на [blue]50%[/blue] больше урона от [gold]сюрикенов[/gold] и становится их приоритетной целью.\nДлится [blue]{Amount}[/blue] хода.",
+  "NINJA_SLAYER_POWER_HELL_TORNADO_POWER.smartDescription": "В начале следующего хода [gold]разряжает[/gold] ВСЕ [gold]сюрикены[/gold] {Amount} {Amount:plural(ru):раз|раза|раз}."
 }

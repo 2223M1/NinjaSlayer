@@ -1,5 +1,11 @@
 {
-  "NINJA_SLAYER_POTION_ZBR_AMPOULE_POTION.title": "強心剤アンプル",
-  "NINJA_SLAYER_POTION_ZBR_AMPOULE_POTION.description": "{NarakuLife:diff()}[gold]ナラク生命[/gold]を得る。",
-  "NINJA_SLAYER_POTION_ZBR_AMPOULE_POTION.flavor": "危険な応急注射。"
+  "NINJA_SLAYER_POTION_ORGANIC_MATCHA_POTION.title": "オーガニック抹茶",
+  "NINJA_SLAYER_POTION_ORGANIC_MATCHA_POTION.description": "[gold]チャドー呼吸[/gold][blue]{Breath}[/blue]。",
+  "NINJA_SLAYER_POTION_ORGANIC_MATCHA_POTION.flavor": "苦く澄んだ一服が、ニューロンの靄を瞬時に晴らす。",
+  "NINJA_SLAYER_POTION_ZBR_AMPOULE_POTION.title": "ZBR注射器",
+  "NINJA_SLAYER_POTION_ZBR_AMPOULE_POTION.description": "[blue]{Karate}[/blue][gold]カラテ[/gold]を得る。",
+  "NINJA_SLAYER_POTION_ZBR_AMPOULE_POTION.flavor": "痛みも恐怖も蒸発し、純粋な破壊衝動だけが脳内を駆け巡る。",
+  "NINJA_SLAYER_POTION_NINPOU_SMOKE_BOMB_POTION.title": "ニンポー煙玉",
+  "NINJA_SLAYER_POTION_NINPOU_SMOKE_BOMB_POTION.description": "[blue]{Evasion}[/blue][gold]回避[/gold]を得る。",
+  "NINJA_SLAYER_POTION_NINPOU_SMOKE_BOMB_POTION.flavor": "白煙が炸裂した瞬間、赤黒の影はすでに死角を抜けていた。"
 }

@@ -74,8 +74,13 @@ public partial class OrbContractRunner
         _turnEndSoundCard = card;
         try
         {
+#if NINJASLAYER_CHANNEL_PREVIEW
+            // This host moves the card into Play inside ResolveTurnEndCardEffects.
+            Task enterPlay = Task.CompletedTask;
+#else
             var enterPlay = (Task)AccessTools.Method(typeof(CombatManager), "AddTurnEndCardToPlayPileWithDelay")
                 .Invoke(CombatManager.Instance, [card, 0f])!;
+#endif
             await (Task)AccessTools.Method(typeof(CombatManager), "ResolveTurnEndCardEffects")
                 .Invoke(CombatManager.Instance, [card, Choice, enterPlay])!;
         }

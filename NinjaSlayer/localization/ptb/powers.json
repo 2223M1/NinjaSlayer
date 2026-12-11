@@ -53,7 +53,7 @@
   "NINJA_SLAYER_POWER_DEVOUR_FLAME_POWER.title": "Devorar Chamas",
   "NINJA_SLAYER_POWER_DEVOUR_FLAME_POWER.description": "Sempre que [gold]Exaurir[/gold] uma carta, receba {Amount} de [gold]Vida de Naraku[/gold].",
   "NINJA_SLAYER_POWER_HELL_TORNADO_POWER.title": "Tornado Infernal",
-  "NINJA_SLAYER_POWER_HELL_TORNADO_POWER.description": "No início do seu próximo turno, lance TODOS os seus [gold]Shuriken[/gold] e perca TODOS os acúmulos.",
+  "NINJA_SLAYER_POWER_HELL_TORNADO_POWER.description": "No início do seu próximo turno, [gold]Evoque[/gold] TODOS os [gold]Shuriken[/gold].",
   "NINJA_SLAYER_POWER_SIP_POWER.title": "Gole",
   "NINJA_SLAYER_POWER_SIP_POWER.description": "No início dos seus próximos {Amount} {Amount:plural:turno|turnos}, [gold]Respiração Chado[/gold] 1.",
   "NINJA_SLAYER_POWER_SIP_POWER.smartDescription": "No início dos seus próximos {Amount} {Amount:plural:turno|turnos}, [gold]Respiração Chado[/gold] 1.",
@@ -95,5 +95,6 @@
   "NINJA_SLAYER_POWER_STRETCH_POWER.smartDescription": "Na próxima vez que você receber [gold]Proteção[/gold] de uma carta, receba [blue]{Amount}[/blue] de [gold]Proteção[/gold] adicional.",
   "NINJA_SLAYER_POWER_SHURIKEN_AIM_POWER.title": "Alvo de Shuriken",
   "NINJA_SLAYER_POWER_SHURIKEN_AIM_POWER.description": "Recebe [blue]50%[/blue] mais dano de [gold]Shuriken[/gold] e é seu alvo prioritário.",
-  "NINJA_SLAYER_POWER_SHURIKEN_AIM_POWER.smartDescription": "Recebe [blue]50%[/blue] mais dano de [gold]Shuriken[/gold] e é seu alvo prioritário.\nDura [blue]{Amount}[/blue] turnos."
+  "NINJA_SLAYER_POWER_SHURIKEN_AIM_POWER.smartDescription": "Recebe [blue]50%[/blue] mais dano de [gold]Shuriken[/gold] e é seu alvo prioritário.\nDura [blue]{Amount}[/blue] turnos.",
+  "NINJA_SLAYER_POWER_HELL_TORNADO_POWER.smartDescription": "No início do seu próximo turno, [gold]Evoque[/gold] TODOS os [gold]Shuriken[/gold] {Amount} {Amount:plural:vez|vezes}."
 }

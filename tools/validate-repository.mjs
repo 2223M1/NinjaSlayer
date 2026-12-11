@@ -846,8 +846,12 @@ const ancillaryArt = [
   ['NinjaSlayer/images/ancients/NancyLeeMapIcon_outline.png', 278, 278],
   ['NinjaSlayer/images/ancients/NancyLeeRunHistoryIcon.png', 128, 128],
   ['NinjaSlayer/images/ancients/NancyLeeRunHistoryIcon_outline.png', 128, 128],
+  ['NinjaSlayer/images/potions/OrganicMatchaPotion.png', 256, 256],
+  ['NinjaSlayer/images/potions/OrganicMatchaPotion_outline.png', 256, 256],
   ['NinjaSlayer/images/potions/ZbrAmpoulePotion.png', 256, 256],
   ['NinjaSlayer/images/potions/ZbrAmpoulePotion_outline.png', 256, 256],
+  ['NinjaSlayer/images/potions/NinpouSmokeBombPotion.png', 256, 256],
+  ['NinjaSlayer/images/potions/NinpouSmokeBombPotion_outline.png', 256, 256],
   ['NinjaSlayer/images/enchantments/BlackFlameEnchantment.png', 64, 64],
 ];
 for (const [assetPath, expectedWidth, expectedHeight] of ancillaryArt) {

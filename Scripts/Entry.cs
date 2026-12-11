@@ -157,6 +157,7 @@ public class Entry
             requiredPatcher.RegisterPatch<CardPlayResolutionAfterPatch>();
             requiredPatcher.RegisterPatch<CardResolutionCleanupPatch>();
             requiredPatcher.RegisterPatch<ReporterPassEventOptionPatch>();
+            requiredPatcher.RegisterPatch<LanCableCardRemovalPatch>();
             requiredPatcher.RegisterPatch<NancyLeeCandidatePatch>();
             requiredPatcher.RegisterPatch<NinjaSlayerFinisherAttackCommandPatch>();
             requiredPatcher.RegisterPatch<FinisherOrbPassivePatch>();

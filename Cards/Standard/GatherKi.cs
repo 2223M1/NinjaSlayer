@@ -1,35 +1,35 @@
-using MegaCrit.Sts2.Core.HoverTips;
-using NinjaSlayer.Content;
 using MegaCrit.Sts2.Core.CardSelection;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
+using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
-using NinjaSlayer.Powers;
+using MegaCrit.Sts2.Core.Models;
 
 namespace NinjaSlayer.Cards.Standard;
 
 public sealed class GatherKi : NinjaSlayerUncommonCard
 {
-    protected override bool ShouldGlowGoldInternal => CombatState != null && IsPlayable;
-
     protected override IEnumerable<IHoverTip> AdditionalHoverTips =>
-        [HoverTipFactory.FromPower<NinjaSlayer.Powers.KaratePower>(), .. HoverTipFactory.FromCardWithCardHoverTips<Chado>()];
+        HoverTipFactory.FromCardWithCardHoverTips<Chado>();
 
-    public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Retain];
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new DynamicVar("Multiplier", 2)];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new CardsVar(2)];
+
     public GatherKi() : base(nameof(GatherKi), 1, CardType.Skill, TargetType.Self) { }
-    protected override bool IsPlayable => PileType.Hand.GetPile(Owner).Cards.OfType<Chado>().Any();
+
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
-        var selected = (await CardSelectCmd.FromHand(choiceContext, Owner,
-            new CardSelectorPrefs(CardSelectorPrefs.ExhaustSelectionPrompt, 1),
-            card => card is Chado, this)).FirstOrDefault();
-        if (selected is null) return;
-        decimal karate = selected.DynamicVars.Energy.BaseValue * DynamicVars["Multiplier"].BaseValue;
-        await CardCmd.Exhaust(choiceContext, selected);
-        if (selected.Pile?.Type == PileType.Exhaust)
-            await PowerCmd.Apply<KaratePower>(choiceContext, Owner.Creature, karate, Owner.Creature, this);
+        await CreatureCmd.TriggerAnim(Owner.Creature, "Cast", Owner.Character.CastAnimDelay);
+        List<CardModel> selection = (await CardSelectCmd.FromCombatPile(
+            choiceContext,
+            PileType.Discard.GetPile(Owner),
+            Owner,
+            new CardSelectorPrefs(CardSelectorPrefs.TransformSelectionPrompt, DynamicVars.Cards.IntValue))).ToList();
+        foreach (CardModel card in selection)
+        {
+            await CardCmd.TransformTo<Chado>(card);
+        }
     }
-    protected override void OnUpgrade() => DynamicVars["Multiplier"].UpgradeValueBy(1);
+
+    protected override void OnUpgrade() => EnergyCost.UpgradeBy(-1);
 }

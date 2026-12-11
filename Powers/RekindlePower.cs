@@ -9,7 +9,6 @@ namespace NinjaSlayer.Powers;
 
 public sealed class RekindlePower : NinjaSlayerCounterPower
 {
-    public override PowerAssetProfile AssetProfile => NinjaSlayerPowerAssets.Named(nameof(NarakuLifePower));
     public override Task AfterSideTurnEnd(PlayerChoiceContext choiceContext, CombatSide side,
         IEnumerable<Creature> participants) => participants.Contains(Owner)
             ? PowerCmd.Remove(this) : Task.CompletedTask;

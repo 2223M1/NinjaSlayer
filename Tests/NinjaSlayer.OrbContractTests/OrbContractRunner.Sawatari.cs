@@ -121,9 +121,7 @@ public partial class OrbContractRunner
             using var f = new SawatariFixture();
             f.Run.CurrentActIndex = act;
             f.Run.Act.GenerateRooms(f.Run.Rng.UpFront, UnlockState.all);
-            // Leave the weak-encounter prefix: only the strong normal pool is eligible.
-            while (f.Run.Act.PullNextEncounter(RoomType.Monster).IsWeak)
-                f.Run.Act.MarkRoomVisited(RoomType.Monster);
+            // Verify both weak opening and strong normal unknown-monster rooms are eligible.
             foreach (bool visited in new[] { false, true })
             {
                 if (visited) f.Run.AddVisitedEvent(ModelDb.Event<TheMovingJungleEvent>());
@@ -139,7 +137,7 @@ public partial class OrbContractRunner
                 finally { SawatariUnknownRoomRollPatch.Finalizer(null, odds, roll); }
             }
         }
-        GD.Print("PASS strong-unknown route in acts one/three and exclusion after a previous visit.");
+        GD.Print("PASS unknown-monster route in acts one/three (including weak prefix) and exclusion after a previous visit.");
         foreach (var spec in new[] {
             (Asc: 0, Hp1: 76, Hp3: 280, Arrow: 14, Dual: 8, Throw: 12, Bamboo: 3),
             (Asc: 7, Hp1: 76, Hp3: 280, Arrow: 14, Dual: 8, Throw: 12, Bamboo: 3),

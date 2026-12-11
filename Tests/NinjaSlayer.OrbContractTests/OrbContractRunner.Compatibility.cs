@@ -94,10 +94,10 @@ public partial class OrbContractRunner
                 player.SetCurrentHpInternal(3);
                 var rune = (RelicModel)ModelDb.GetById<RelicModel>(ModelDb.GetId(runeType)).ToMutable();
                 combat.Player.AddRelicInternal(rune);
-                var fragment = (BeppinShardRelic)ModelDb.Relic<BeppinShardRelic>().ToMutable();
-                combat.Player.AddRelicInternal(fragment);
-                int flashes = 0;
-                fragment.Flashed += (_, _) => flashes++;
+                var puzzle = (MegaCrit.Sts2.Core.Models.Relics.CentennialPuzzle)ModelDb.Relic<MegaCrit.Sts2.Core.Models.Relics.CentennialPuzzle>().ToMutable();
+                combat.Player.AddRelicInternal(puzzle);
+                for (int i = 0; i < 3; i++)
+                    await CardPileCmd.Add(combat.State.CreateCard<MegaCrit.Sts2.Core.Models.Cards.DefendIronclad>(combat.Player), MegaCrit.Sts2.Core.Entities.Cards.PileType.Draw);
                 if (stock > 0)
                     await PowerCmd.Apply<NarakuLifePower>(Choice, player, stock, player, null);
                 DamageResult result = (await CreatureCmd.Damage(Choice, player, damage, ValueProp.Unpowered, combat.Enemy)).Single();
@@ -107,8 +107,7 @@ public partial class OrbContractRunner
                     "Hextech's surviving near-death result became confirmed death.");
                 Require((int)AccessTools.Property(runeType, "SavedNearDeathDebt").GetValue(rune)! == expectedDebt,
                     "Naraku and real HP loss were charged twice to the Hextech debt.");
-                Require(flashes == (result.UnblockedDamage > 0 ? 1 : 0)
-                    && player.GetPowerAmount<KaratePower>() == (result.UnblockedDamage > 0 ? 7 : 0),
+                Require(puzzle.UsedThisCombat == (result.UnblockedDamage > 0),
                     "Only real HP loss must trigger the life-loss relic with Hextech.");
             }
             using (var combat = new OrbCombat())

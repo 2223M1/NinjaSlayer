@@ -53,7 +53,7 @@
   "NINJA_SLAYER_POWER_DEVOUR_FLAME_POWER.title": "Lahap Api",
   "NINJA_SLAYER_POWER_DEVOUR_FLAME_POWER.description": "Setiap kali kamu [gold]menghabiskan[/gold] kartu, dapatkan {Amount} [gold]Nyawa Naraku[/gold].",
   "NINJA_SLAYER_POWER_HELL_TORNADO_POWER.title": "Tornado Neraka",
-  "NINJA_SLAYER_POWER_HELL_TORNADO_POWER.description": "Pada awal giliran berikutnya, tembakkan SEMUA [gold]Shuriken[/gold] dan kehilangan SEMUA tumpukan.",
+  "NINJA_SLAYER_POWER_HELL_TORNADO_POWER.description": "Pada awal giliran berikutnya, [gold]Picu[/gold] SEMUA [gold]Shuriken[/gold].",
   "NINJA_SLAYER_POWER_SIP_POWER.title": "Seteguk",
   "NINJA_SLAYER_POWER_SIP_POWER.description": "Pada awal {Amount} giliran berikutnya, [gold]Pernapasan Chado[/gold] 1.",
   "NINJA_SLAYER_POWER_SIP_POWER.smartDescription": "Pada awal {Amount} giliran berikutnya, [gold]Pernapasan Chado[/gold] 1.",
@@ -95,5 +95,6 @@
   "NINJA_SLAYER_POWER_STRETCH_POWER.smartDescription": "Kali selanjutnya kamu mendapat [gold]Blok[/gold] dari sebuah kartu, dapatkan [blue]{Amount}[/blue] lebih banyak [gold]Blok[/gold].",
   "NINJA_SLAYER_POWER_SHURIKEN_AIM_POWER.title": "Sasaran Shuriken",
   "NINJA_SLAYER_POWER_SHURIKEN_AIM_POWER.description": "Menerima [blue]50%[/blue] lebih banyak kerusakan dari [gold]Shuriken[/gold] dan menjadi target prioritasnya.",
-  "NINJA_SLAYER_POWER_SHURIKEN_AIM_POWER.smartDescription": "Menerima [blue]50%[/blue] lebih banyak kerusakan dari [gold]Shuriken[/gold] dan menjadi target prioritasnya.\nBertahan [blue]{Amount}[/blue] giliran."
+  "NINJA_SLAYER_POWER_SHURIKEN_AIM_POWER.smartDescription": "Menerima [blue]50%[/blue] lebih banyak kerusakan dari [gold]Shuriken[/gold] dan menjadi target prioritasnya.\nBertahan [blue]{Amount}[/blue] giliran.",
+  "NINJA_SLAYER_POWER_HELL_TORNADO_POWER.smartDescription": "Pada awal giliran berikutnya, [gold]Picu[/gold] SEMUA [gold]Shuriken[/gold] {Amount} kali."
 }

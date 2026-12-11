@@ -130,6 +130,9 @@ public partial class OrbContractRunner : Node
             string hostPack = System.Environment.GetEnvironmentVariable("NINJASLAYER_CONTRACT_HOST_PACK")
                 ?? throw new InvalidOperationException("Product gameplay contracts require the host resource pack for native selection prompts.");
             Require(ProjectSettings.LoadResourcePack(hostPack, replaceFiles: false), "Could not mount the host resource pack.");
+#if NINJASLAYER_CHANNEL_PREVIEW
+            MountExportedHostScriptPaths();
+#endif
             string? catalogDestination = System.Environment.GetEnvironmentVariable("NINJASLAYER_CONTRACT_CATALOG_OUTPUT");
             if (catalogDestination is not null)
                 MountCatalogHostLocalization(catalogDestination);
@@ -258,6 +261,8 @@ public partial class OrbContractRunner : Node
                     .MakeGenericMethod(product.GetType("NinjaSlayer.Code.Patches." + name, true)!).Invoke(null, [patcher]);
             Require(patcher.PatchAll(), "Orb patches failed to install.");
             MegaCrit.Sts2.Core.Context.LocalContext.NetId = 1;
+            AccessTools.Property(typeof(RunManager), nameof(RunManager.NetService)).SetValue(
+                RunManager.Instance, new MegaCrit.Sts2.Core.Multiplayer.NetSingleplayerGameService());
             SaveManager.Instance.InitSettingsDataForTest();
             SaveManager.Instance.InitPrefsDataForTest();
             MegaCrit.Sts2.Core.Localization.LocManager.Initialize();
@@ -504,6 +509,36 @@ public partial class OrbContractRunner : Node
             GetTree().Quit(1);
         }
     }
+
+#if NINJASLAYER_CHANNEL_PREVIEW
+    private static void MountExportedHostScriptPaths()
+    {
+        // The preview PCK omits the editor's C# source placeholders.
+        // The Mono editor still needs those paths to load the scripts already
+        // compiled into sts2.dll when the test project mounts the host pack.
+        string prefix = System.IO.Path.Combine(System.IO.Path.GetTempPath(), $"ninja-host-scripts-{System.Environment.ProcessId}");
+        string placeholder = prefix + ".cs";
+        string packPath = prefix + ".pck";
+        System.IO.File.WriteAllText(placeholder, "// The script is provided by the host assembly.\n");
+        using var pack = new PckPacker();
+        Require(pack.PckStart(packPath) == Error.Ok, "Could not create the host script paths overlay.");
+        int added = 0;
+        foreach (string path in typeof(Creature).Assembly.GetTypes()
+                     .SelectMany(type => type.GetCustomAttributesData())
+                     .Where(attribute => attribute.AttributeType.FullName == "Godot.ScriptPathAttribute")
+                     .Select(attribute => (string)attribute.ConstructorArguments[0].Value!)
+                     .Distinct(StringComparer.Ordinal))
+        {
+            if (Godot.FileAccess.FileExists(path)) continue;
+            Require(pack.AddFile(path, placeholder) == Error.Ok, $"Could not add the compiled host script path {path}.");
+            added++;
+        }
+        Require(pack.Flush() == Error.Ok, "Could not finish the host script paths overlay.");
+        System.IO.File.Delete(placeholder);
+        if (added > 0)
+            Require(ProjectSettings.LoadResourcePack(packPath, replaceFiles: false), "Could not mount the host script paths overlay.");
+    }
+#endif
 
     private static void MountCatalogHostLocalization(string destination)
     {

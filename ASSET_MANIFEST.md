@@ -186,10 +186,11 @@ Relic assets live in `NinjaSlayer/images/relics/` and use `{RelicClassName}.png`
 
 All current relic classes use dedicated class-name icon sets.
 
-`ZbrAmpoulePotion.png` is a dedicated `256x256` transparent potion icon and `ZbrAmpoulePotion_outline.png` is its pure-white silhouette. Its Naraku contents follow the burning VFX palette: black `#000000`, bright violet `#ff31ff`, and deep violet `#2b00ff`.
+`OrganicMatchaPotion.png`, `ZbrAmpoulePotion.png`, and `NinpouSmokeBombPotion.png` are dedicated `256x256` transparent flat-cartoon potion icons in `NinjaSlayer/images/potions/`, paired with `OrganicMatchaPotion_outline.png`, `ZbrAmpoulePotion_outline.png`, and `NinpouSmokeBombPotion_outline.png` pure-white `256x256` silhouettes.
 
 Nancy Lee uses dedicated Ancient presentation assets:
 
+- `NinjaSlayer/images/ancients/nancy_lee.png` at `1920x1080`
 - `NinjaSlayer/images/ancients/NancyLeeMapIcon.png` and `NancyLeeMapIcon_outline.png` at `278x278`
 - `NinjaSlayer/images/ancients/NancyLeeRunHistoryIcon.png` and `NancyLeeRunHistoryIcon_outline.png` at `128x128`
 

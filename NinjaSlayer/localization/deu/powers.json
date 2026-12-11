@@ -53,7 +53,7 @@
   "NINJA_SLAYER_POWER_DEVOUR_FLAME_POWER.title": "Flammen verschlingen",
   "NINJA_SLAYER_POWER_DEVOUR_FLAME_POWER.description": "Wenn du eine Karte [gold]erschöpfst[/gold], erhalte {Amount} [gold]Naraku-Leben[/gold].",
   "NINJA_SLAYER_POWER_HELL_TORNADO_POWER.title": "Höllentornado",
-  "NINJA_SLAYER_POWER_HELL_TORNADO_POWER.description": "Feuere zu Beginn deines nächsten Zuges ALLE deine [gold]Shuriken[/gold] ab und verliere ALLE Stapel.",
+  "NINJA_SLAYER_POWER_HELL_TORNADO_POWER.description": "[gold]Entlade[/gold] zu Beginn deines nächsten Zuges ALLE [gold]Shuriken[/gold].",
   "NINJA_SLAYER_POWER_SIP_POWER.title": "Kleiner Schluck",
   "NINJA_SLAYER_POWER_SIP_POWER.description": "Zu Beginn {Amount:plural:deines nächsten Zuges|deiner nächsten {} Züge}, [gold]Chado-Atmung[/gold] 1.",
   "NINJA_SLAYER_POWER_SIP_POWER.smartDescription": "Zu Beginn {Amount:plural:deines nächsten Zuges|deiner nächsten {} Züge}, [gold]Chado-Atmung[/gold] 1.",
@@ -95,5 +95,6 @@
   "NINJA_SLAYER_POWER_STRETCH_POWER.smartDescription": "Wenn du zum nächsten Mal [gold]Block[/gold] von einer Karte bekommst, erhalte [blue]{Amount}[/blue] [gold]Block[/gold] mehr.",
   "NINJA_SLAYER_POWER_SHURIKEN_AIM_POWER.title": "Shuriken-Ziel",
   "NINJA_SLAYER_POWER_SHURIKEN_AIM_POWER.description": "Erleidet [blue]50%[/blue] mehr Schaden durch [gold]Shuriken[/gold] und wird von [gold]Shuriken[/gold] bevorzugt angegriffen.",
-  "NINJA_SLAYER_POWER_SHURIKEN_AIM_POWER.smartDescription": "Erleidet [blue]50%[/blue] mehr Schaden durch [gold]Shuriken[/gold] und wird von [gold]Shuriken[/gold] bevorzugt angegriffen.\nHält [blue]{Amount}[/blue] Runden lang an."
+  "NINJA_SLAYER_POWER_SHURIKEN_AIM_POWER.smartDescription": "Erleidet [blue]50%[/blue] mehr Schaden durch [gold]Shuriken[/gold] und wird von [gold]Shuriken[/gold] bevorzugt angegriffen.\nHält [blue]{Amount}[/blue] Runden lang an.",
+  "NINJA_SLAYER_POWER_HELL_TORNADO_POWER.smartDescription": "[gold]Entlade[/gold] zu Beginn deines nächsten Zuges ALLE [gold]Shuriken[/gold] {Amount}-mal."
 }

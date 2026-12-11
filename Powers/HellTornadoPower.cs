@@ -23,7 +23,7 @@ public sealed class HellTornadoPower : NinjaSlayerPowerTemplate
     private const float RiseDuration = 0.3f;
 
     public override PowerType Type => PowerType.Buff;
-    public override PowerStackType StackType => PowerStackType.Single;
+    public override PowerStackType StackType => PowerStackType.Counter;
     public override PowerAssetProfile AssetProfile =>
         NinjaSlayerPowerAssets.Named(nameof(HellTornadoPower));
 
@@ -69,7 +69,7 @@ public sealed class HellTornadoPower : NinjaSlayerPowerTemplate
         {
             // Turn-start effects run outside card pacing. Each throw already owns its flight delay.
             using var pacing = CombatPresentationPacingScope.Begin(CombatPresentationPacingPolicy.ComboDamage);
-            await stock.FireConsumedVolley(choiceContext, 1, null);
+            await stock.FireConsumedVolley(choiceContext, Math.Max(1, Amount), null);
         }
 
         if (NinjaSlayerHellTornadoVisual.Get(Owner) is { } tornado)

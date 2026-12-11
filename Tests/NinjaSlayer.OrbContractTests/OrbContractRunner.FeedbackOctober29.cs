@@ -134,8 +134,8 @@ public partial class OrbContractRunner
                 EventOption option = (EventOption)AccessTools.Method(typeof(ReporterPassEventOptionPatch), "CreateRecordOption")
                     .Invoke(null, [eventModel])!;
                 await option.Chosen();
-                Require(eventModel.IsFinished && player.Deck.Cards.Count(card => card.IsUpgraded) == upgradedBefore + 3,
-                    "Recording Sawatari must finish the event and upgrade three cards.");
+                Require(eventModel.IsFinished && player.Deck.Cards.Count(card => card.IsUpgraded) == upgradedBefore + 2,
+                    "Recording Sawatari must finish the event and upgrade two cards.");
                 Require(!CombatManager.Instance.IsPaused && ui.Visible
                     && !(bool)AccessTools.Method(sessionType, "ShouldStopCombat").Invoke(null, [combat.State])!,
                     "Recording Sawatari must restore the combat UI and release the native win-condition gate.");
@@ -153,7 +153,7 @@ public partial class OrbContractRunner
                 room.Free();
             }
         }
-        GD.Print("PASS Sawatari reporter choice: three upgrades, both decision gates released, pending turn resumed, pause cleared, duel rewards replaced.");
+        GD.Print("PASS Sawatari reporter choice: two upgrades, both decision gates released, pending turn resumed, pause cleared, duel rewards replaced.");
     }
 
     private static bool SkipOctober29Audio() => false;

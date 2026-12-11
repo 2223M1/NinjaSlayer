@@ -1,5 +1,11 @@
 {
-  "NINJA_SLAYER_POTION_ZBR_AMPOULE_POTION.title": "ZBR-Ampulle",
-  "NINJA_SLAYER_POTION_ZBR_AMPOULE_POTION.description": "Erhalte {NarakuLife:diff()} [gold]Naraku-Leben[/gold].",
-  "NINJA_SLAYER_POTION_ZBR_AMPOULE_POTION.flavor": "Eine gefährliche Notfallinjektion."
+  "NINJA_SLAYER_POTION_ORGANIC_MATCHA_POTION.title": "Bio-Matcha",
+  "NINJA_SLAYER_POTION_ORGANIC_MATCHA_POTION.description": "[gold]Chado-Atmung[/gold] [blue]{Breath}[/blue].",
+  "NINJA_SLAYER_POTION_ORGANIC_MATCHA_POTION.flavor": "Bitterer grüner Tee, der den Nebel in den Neuronen vertreibt.",
+  "NINJA_SLAYER_POTION_ZBR_AMPOULE_POTION.title": "ZBR-Spritze",
+  "NINJA_SLAYER_POTION_ZBR_AMPOULE_POTION.description": "Erhalte [blue]{Karate}[/blue] [gold]Karate[/gold].",
+  "NINJA_SLAYER_POTION_ZBR_AMPOULE_POTION.flavor": "Schmerz und Furcht verdampfen sofort – nur reiner Zerstörungsdrang bleibt.",
+  "NINJA_SLAYER_POTION_NINPOU_SMOKE_BOMB_POTION.title": "Ninpou-Rauchbombe",
+  "NINJA_SLAYER_POTION_NINPOU_SMOKE_BOMB_POTION.description": "Erhalte [blue]{Evasion}[/blue] [gold]Ausweichen[/gold].",
+  "NINJA_SLAYER_POTION_NINPOU_SMOKE_BOMB_POTION.flavor": "Im weißen Rauchblitz gleitet der rot-schwarze Schatten aus dem toten Winkel."
 }
