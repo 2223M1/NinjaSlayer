@@ -1,8 +1,6 @@
-using System.Reflection;
 using HarmonyLib;
 using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Commands.Builders;
-using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Hooks;
 using NinjaSlayer.Code.Combat;
@@ -12,8 +10,6 @@ namespace NinjaSlayer.Code.Patches;
 
 internal sealed class NinjaSlayerAttackExecutionPatch : IPatchMethod
 {
-    private static readonly FieldInfo SingleTarget = AccessTools.Field(typeof(AttackCommand), "_singleTarget")
-        ?? throw new MissingFieldException(typeof(AttackCommand).FullName, "_singleTarget");
 
     public static string PatchId => "ninjaslayer_attack_execution";
     public static string Description => "Keep target and intra-card cadence with the actual attack execution.";
@@ -23,7 +19,7 @@ internal sealed class NinjaSlayerAttackExecutionPatch : IPatchMethod
 
     [HarmonyPriority(Priority.First)]
     public static void Prefix(AttackCommand __instance, out NinjaSlayerAttackExecution.CommandLease __state) =>
-        __state = NinjaSlayerAttackExecution.Enter(__instance, (Creature?)SingleTarget.GetValue(__instance));
+        __state = NinjaSlayerAttackExecution.Enter(__instance, NinjaSlayerAttackExecution.GetSingleTarget(__instance));
 
     public static void Postfix(NinjaSlayerAttackExecution.CommandLease __state) => __state.RestoreCaller();
 

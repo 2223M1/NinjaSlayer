@@ -63,7 +63,8 @@ public partial class OrbContractRunner
                 25,
                 ValueProp.Move,
                 combat.Enemy,
-                combat.State.CreateCard<StrikeNinjaSlayer>(combat.Player));
+                combat.State.CreateCard<StrikeNinjaSlayer>(combat.Player),
+                DamagePreviewTiming.Immediate);
             Require(previewResults.Count > 0 && owner.GetPowerAmount<NarakuLifePower>() == 140,
                 "Read-only damage preview must not spend Naraku temporary HP.");
             var direct = owner.LoseHpInternal(1);

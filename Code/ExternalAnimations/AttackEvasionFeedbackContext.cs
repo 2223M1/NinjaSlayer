@@ -1,5 +1,4 @@
-using System.Reflection;
-using HarmonyLib;
+using NinjaSlayer.Code.Combat;
 using MegaCrit.Sts2.Core.Audio.Debug;
 using MegaCrit.Sts2.Core.Commands.Builders;
 using MegaCrit.Sts2.Core.Commands;
@@ -12,9 +11,6 @@ namespace NinjaSlayer.Code.ExternalAnimations;
 
 internal static class AttackEvasionFeedbackContext
 {
-    private static readonly FieldInfo SingleTarget =
-        AccessTools.Field(typeof(AttackCommand), "_singleTarget")
-        ?? throw new MissingFieldException(typeof(AttackCommand).FullName, "_singleTarget");
     private static readonly AsyncLocal<Frame?> Current = new();
 
     public static Frame? Enter(AttackCommand command)
@@ -159,7 +155,7 @@ internal static class AttackEvasionFeedbackContext
     {
         if (frame.Command.IsSingleTargeted)
         {
-            var target = (Creature?)SingleTarget.GetValue(frame.Command);
+            var target = NinjaSlayerAttackExecution.GetSingleTarget(frame.Command);
             return target is null ? [] : [target];
         }
 

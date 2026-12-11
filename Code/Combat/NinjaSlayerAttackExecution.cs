@@ -13,6 +13,19 @@ internal static class NinjaSlayerAttackExecution
     private static readonly AsyncLocal<SequenceFrame?> Sequences = new();
     private static readonly object RecoveryOwner = new();
 
+#if NINJASLAYER_CHANNEL_STABLE
+    private static readonly System.Reflection.FieldInfo SingleTarget = HarmonyLib.AccessTools.Field(typeof(AttackCommand), "_singleTarget")
+        ?? throw new MissingFieldException(typeof(AttackCommand).FullName, "_singleTarget");
+#endif
+
+    internal static Creature? GetSingleTarget(AttackCommand command) =>
+#if NINJASLAYER_CHANNEL_STABLE
+        (Creature?)SingleTarget.GetValue(command);
+#else
+        command.SingleTarget;
+#endif
+
+
     internal static void DeferFinalRecovery()
     {
         if (CurrentPlay is { } play)

@@ -231,9 +231,6 @@ internal static class EnemyAttackDodgeContext
     private static readonly FieldInfo WaitBeforeHit =
         AccessTools.Field(typeof(AttackCommand), "_waitBeforeHit")
         ?? throw new MissingFieldException(typeof(AttackCommand).FullName, "_waitBeforeHit");
-    private static readonly FieldInfo SingleTarget =
-        AccessTools.Field(typeof(AttackCommand), "_singleTarget")
-        ?? throw new MissingFieldException(typeof(AttackCommand).FullName, "_singleTarget");
     private static readonly AsyncLocal<Frame?> Current = new();
 
     public static Frame? Enter(AttackCommand command)
@@ -247,7 +244,7 @@ internal static class EnemyAttackDodgeContext
 
         EnemyAttackPresentation presentation = ReadPresentation(command, attacker);
         IReadOnlyList<Creature> targets;
-        if (command.IsSingleTargeted && (Creature?)SingleTarget.GetValue(command) is { } singleTarget)
+        if (command.IsSingleTargeted && NinjaSlayerAttackExecution.GetSingleTarget(command) is { } singleTarget)
         {
             targets = [singleTarget];
         }

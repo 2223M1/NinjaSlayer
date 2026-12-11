@@ -1,3 +1,4 @@
+using NinjaSlayer.Code.Combat;
 using System.Diagnostics.CodeAnalysis;
 using System.Reflection;
 using HarmonyLib;
@@ -26,9 +27,6 @@ internal static class FinisherAttackCommandAdapter
     private static readonly FieldInfo HitCount =
         AccessTools.Field(typeof(AttackCommand), "_hitCount")
         ?? throw new MissingFieldException(typeof(AttackCommand).FullName, "_hitCount");
-    private static readonly FieldInfo SingleTarget =
-        AccessTools.Field(typeof(AttackCommand), "_singleTarget")
-        ?? throw new MissingFieldException(typeof(AttackCommand).FullName, "_singleTarget");
     private static readonly FieldInfo AfterAnimation = AccessTools.Field(typeof(AttackCommand), "_afterAttackerAnim")!;
     private static readonly FieldInfo BeforeDamage = AccessTools.Field(typeof(AttackCommand), "_beforeDamage")!;
     private static readonly FieldInfo WaitBeforeHit = AccessTools.Field(typeof(AttackCommand), "_waitBeforeHit")!;
@@ -45,7 +43,7 @@ internal static class FinisherAttackCommandAdapter
         if (!command.DamageProps.IsPoweredAttack() || command.IsRandomlyTargeted || CalculatedDamage.GetValue(command) != null
             || AfterAnimation.GetValue(command) != null || BeforeDamage.GetValue(command) != null
             || command.Attacker is not { IsMonster: true } actor || actor.CombatState == null) return null;
-        Creature? single = (Creature?)SingleTarget.GetValue(command);
+        Creature? single = NinjaSlayerAttackExecution.GetSingleTarget(command);
         targets = single != null ? [single]
             : command.IsMultiTargeted ? actor.CombatState.PlayerCreatures.ToArray() : [];
         return PredictReverseVictim(command, targets, (decimal)DamagePerHit.GetValue(command)!, hits);
@@ -93,7 +91,7 @@ internal static class FinisherAttackCommandAdapter
             return false;
         }
 
-        var singleTarget = (Creature?)SingleTarget.GetValue(command);
+        var singleTarget = NinjaSlayerAttackExecution.GetSingleTarget(command);
         if (!command.IsSingleTargeted && !command.IsMultiTargeted
             || command.IsSingleTargeted && singleTarget == null)
         {
@@ -114,7 +112,7 @@ internal static class FinisherAttackCommandAdapter
         decimal damagePerHit = (decimal)DamagePerHit.GetValue(command)!;
         var calculatedDamage = (CalculatedDamageVar?)CalculatedDamage.GetValue(command);
         int hitCount = hitCountOverride ?? (int)HitCount.GetValue(command)!;
-        var singleTarget = (Creature?)SingleTarget.GetValue(command);
+        var singleTarget = NinjaSlayerAttackExecution.GetSingleTarget(command);
         FinisherTargeting targeting = command.IsRandomlyTargeted
             ? FinisherTargeting.Random
             : command.IsSingleTargeted

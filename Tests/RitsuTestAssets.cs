@@ -18,7 +18,7 @@ internal static class RitsuTestAssets
         using var manifest = JsonDocument.Parse(File.ReadAllText(Path.Combine(_directory, "mod_manifest.json")));
         string expected = typeof(RitsuLibFramework).Assembly.GetName().Version!.ToString(3);
         if (manifest.RootElement.GetProperty("version").GetString() != expected
-            || !File.Exists(Path.Combine(_directory, "assets.zip")))
+            || !File.Exists(Path.Combine(_directory, "assets.rpak")))
             throw new InvalidOperationException("The RitsuLib test assets must match the referenced framework version.");
         Type assets = typeof(STS2RitsuLib.Utils.ResourcePack).Assembly.GetType("STS2RitsuLib.RitsuAssetStore", true)!;
         new Harmony("NinjaSlayer.Tests.RitsuAssets").Patch(
