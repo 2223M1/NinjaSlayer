@@ -513,7 +513,7 @@ public partial class OrbContractRunner : Node
 #if NINJASLAYER_CHANNEL_PREVIEW
     private static void MountExportedHostScriptPaths()
     {
-        // 0.115.0 omits the editor's C# source placeholders from its PCK.
+        // The preview PCK omits the editor's C# source placeholders.
         // The Mono editor still needs those paths to load the scripts already
         // compiled into sts2.dll when the test project mounts the host pack.
         string prefix = System.IO.Path.Combine(System.IO.Path.GetTempPath(), $"ninja-host-scripts-{System.Environment.ProcessId}");
